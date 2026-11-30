@@ -571,7 +571,7 @@ function ImageRowSection({ s }) {
             </ul>
           )}
           {s.images && (
-            <div className={'case-image-grid' + (s.cols === 2 ? ' cols-2' : s.cols === 3 ? ' cols-3' : '')}
+            <div className={'case-image-grid' + (s.cols === 2 ? ' cols-2' : s.cols === 3 ? ' cols-3' : '') + (s.alignTop ? ' align-top' : '')}
                  style={s.gridCols ? { display: 'grid', gridTemplateColumns: s.gridCols, alignItems: 'center' } : undefined}>
               {s.images.map((img, i) => (
                 <figure key={i} className={'case-image' + (img.wide ? ' wide' : '') + (img.narrow ? ' narrow' : '') + (img.flush ? ' flush' : '')}

@@ -803,3 +803,6 @@ html.motion .clip-quick.in { opacity: 1; }
 .case-image-frame picture, .cg-open picture { display: block; }
 /* persona illustrations: small source files, shown at most at their own width */
 .case-principle-img { display: block; width: 100%; max-width: 262px; height: auto; border-radius: 2px; }
+/* image pairs of different proportions: line up at the top, never stretched or cropped */
+.case-image-grid.align-top { align-items: start; }
+.case-image-grid.align-top .case-image-frame img { width: 100%; height: auto; object-fit: contain; }
