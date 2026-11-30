@@ -40,7 +40,7 @@
 <script src="./support.js" defer></script>
 <script src="motion.js?v=3" defer></script>
 <script src="a11y.js?v=3" defer></script>
-<script src="portrait.js?v=2" defer></script>
+<script src="portrait.js?v=3" defer></script>
 <script src="latest-note.js?v=2" defer></script>
   <script src="/tab-title.js?v=1" defer></script>
   <style>
@@ -345,7 +345,7 @@
 
 <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: color-mix(in srgb, #FAFAF7 88%, transparent); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid rgba(0,0,0,0.12)">
   <div data-r="shell" style="max-width: 1440px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px">
-    <a href="#top" style="display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em">
+    <a href="#top" data-r="nav-logo" style="display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em">
       <img src="assets/felix-benito-logo.png?v=2" alt="Felix Benito, design and brand lead, home" width="931" height="232" style="height: 39px; width: auto; display: block" />
     </a>
     <div data-r="nav-links" data-open="{{ menuOpenAttr }}" style="display: flex; align-items: center; gap: 28px; font-size: 16px">
@@ -382,6 +382,10 @@
         <picture class="pf" data-face="closed" aria-hidden="true">
           <source srcset="assets/felix-benito-portrait-closed.webp" type="image/webp" />
           <img src="assets/felix-benito-portrait-closed.jpg" alt="" width="848" height="1060" loading="lazy" decoding="async" />
+        </picture>
+        <picture class="pf" data-face="logo" aria-hidden="true">
+          <source srcset="assets/felix-benito-portrait-logo.webp" type="image/webp" />
+          <img src="assets/felix-benito-portrait-logo.jpg" alt="" width="848" height="1060" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div style="display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; gap: 36px">

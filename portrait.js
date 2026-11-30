@@ -54,7 +54,7 @@
 
   /* preload the extra faces once the page has finished loading */
   function preload() {
-    ['smile', 'side', 'closed'].forEach(function (f) {
+    ['smile', 'side', 'closed', 'logo'].forEach(function (f) {
       var i = img(f); if (!i) return;
       i.loading = 'eager';
       var pre = new Image();
@@ -68,7 +68,8 @@
 
   function zoneOf(target) {
     if (!target || !target.closest) return 'main';
-    if (target.closest('[data-r="hero-cta"] a, [data-r="nav-links"] a')) return 'smile';   /* hero buttons and menu links */
+    if (target.closest('[data-r="nav-logo"], [data-r="nav-links"] a')) return 'logo';   /* logo and menu: looking up at them */
+    if (target.closest('[data-r="hero-cta"] a')) return 'smile';
     if (target.closest('[data-r="hero-photo"]')) return 'main';
     if (target.closest('[data-r="hero"] > div:last-child')) return 'side';
     return 'main';
