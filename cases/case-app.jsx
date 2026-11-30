@@ -212,7 +212,7 @@ function CaseImpact({ impact }) {
     const t = document.getElementById('results');
     if (!t) return;
     e.preventDefault();
-    t.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
+    t.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'instant', block: 'start' });
     /* lazy images above can load during the jump and push the section down: correct until it settles */
     let stop = false;
     const cancel = () => { stop = true; };
@@ -432,18 +432,56 @@ function CaseGallery({ s }) {
   const tabsRef = React.useRef(null);
   const openRefs = React.useRef([]);
 
+  const barRef = React.useRef(null);
+  const boxRef = React.useRef(null);
+  const [stuck, setStuck] = React.useState(false);
+  const sentinelRef = React.useRef(null);
+
+  /* sticky offset = fixed menu + case progress strip, read from CSS so phones and desktop agree */
+  const stickyTop = () => { const b = barRef.current; return b ? parseFloat(getComputedStyle(b).top) || 0 : 0; };
+
+  /* after a change, bring the new image's top into view right under the bar */
+  const revealTop = () => {
+    const box = boxRef.current, bar = barRef.current;
+    if (!box || !bar) return;
+    const under = stickyTop() + bar.offsetHeight;
+    const t = box.getBoundingClientRect().top;
+    if (t < under - 1 || t > window.innerHeight - 80) {
+      window.scrollTo({ top: window.pageYOffset + t - under - 12, behavior: MOTION_OK ? 'smooth' : 'instant' });
+    }
+  };
+
   const select = (k, focusTab) => {
     k = (k + N) % N;
     if (k === i) return;
     setI(k);
-    if (focusTab && tabsRef.current) { const t = tabsRef.current.querySelectorAll('[role="tab"]')[k]; if (t) t.focus(); }
+    if (focusTab && tabsRef.current) { const t = tabsRef.current.querySelectorAll('[role="tab"]')[k]; if (t) t.focus({ preventScroll: true }); }
+    requestAnimationFrame(revealTop);
   };
+
+  /* a hairline under the bar only while it is stuck */
+  React.useEffect(() => {
+    const sn = sentinelRef.current, bar = barRef.current;
+    if (!sn || !bar) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const top = stickyTop();
+      const on = sn.getBoundingClientRect().top < top - 0.5 && bar.getBoundingClientRect().top <= top + 0.5;
+      setStuck((v) => (v === on ? v : on));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
 
   /* keep the active tab in view when the tab row scrolls sideways */
   React.useLayoutEffect(() => {
     const row = tabsRef.current;
     const t = row && row.querySelectorAll('[role="tab"]')[i];
-    if (t && row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: MOTION_OK ? 'smooth' : 'auto' });
+    if (t && row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: MOTION_OK ? 'smooth' : 'instant' });
   }, [i]);
 
   React.useEffect(() => { preloadImg(imgs[(i + 1) % N].src); }, [i]);
@@ -460,16 +498,23 @@ function CaseGallery({ s }) {
 
   return (
     <div className="cg" onKeyDown={onKeyDown}>
-      <div className="cg-tabs" role="tablist" aria-label={label} ref={tabsRef}>
-        {imgs.map((m, k) => (
-          <button key={k} type="button" role="tab" id={uid + '-t' + k} aria-controls={uid + '-p' + k}
-                  aria-selected={k === i} tabIndex={k === i ? 0 : -1} className="cg-tab"
-                  onClick={() => select(k)}>{m.tab}</button>
-        ))}
+      <span className="cg-sentinel" ref={sentinelRef} aria-hidden="true" />
+      <div className={'cg-bar' + (stuck ? ' is-stuck' : '')} ref={barRef}>
+        <div className="cg-tabs" role="tablist" aria-label={label} ref={tabsRef}>
+          {imgs.map((m, k) => (
+            <button key={k} type="button" role="tab" id={uid + '-t' + k} aria-controls={uid + '-p' + k}
+                    aria-selected={k === i} tabIndex={k === i ? 0 : -1} className="cg-tab"
+                    onClick={() => select(k)}>{m.tab}</button>
+          ))}
+        </div>
+        <div className="cg-ctrl">
+          <p className="cg-count">{i + 1} of {N}</p>
+          <button type="button" className="cg-arrow" onClick={() => select(i - 1)} aria-label="Previous image" aria-controls={uid + '-p' + ((i - 1 + N) % N)}>{ICON_PREV}</button>
+          <button type="button" className="cg-arrow" onClick={() => select(i + 1)} aria-label="Next image" aria-controls={uid + '-p' + ((i + 1) % N)}>{ICON_NEXT}</button>
+        </div>
       </div>
       <div className="cg-main">
-        <button type="button" className="cg-arrow cg-prev" onClick={() => select(i - 1)} aria-label="Previous image" aria-controls={uid + '-p' + ((i - 1 + N) % N)}>{ICON_PREV}</button>
-        <div className="cg-box" {...swipe}>
+        <div className="cg-box" ref={boxRef} {...swipe}>
           {imgs.map((m, k) => (
             <div key={k} role="tabpanel" id={uid + '-p' + k} aria-labelledby={uid + '-t' + k}
                  className={'cg-panel' + (k === i ? ' is-on' : '')} aria-hidden={k === i ? undefined : 'true'}>
@@ -483,9 +528,7 @@ function CaseGallery({ s }) {
           ))}
           <span className="cg-hint" aria-hidden="true">{ICON_ZOOM_IN}</span>
         </div>
-        <button type="button" className="cg-arrow cg-next" onClick={() => select(i + 1)} aria-label="Next image" aria-controls={uid + '-p' + ((i + 1) % N)}>{ICON_NEXT}</button>
         <p className="cg-caption">{img.caption || img.alt}</p>
-        <p className="cg-count">{i + 1} of {N}</p>
       </div>
       {img.note && <p className="case-image-note">{img.note}</p>}
       {lb && (
