@@ -68,7 +68,7 @@
 
   function zoneOf(target) {
     if (!target || !target.closest) return 'main';
-    if (target.closest('[data-r="hero-cta"] a')) return 'smile';
+    if (target.closest('[data-r="hero-cta"] a, [data-r="nav-links"] a')) return 'smile';   /* hero buttons and menu links */
     if (target.closest('[data-r="hero-photo"]')) return 'main';
     if (target.closest('[data-r="hero"] > div:last-child')) return 'side';
     return 'main';
