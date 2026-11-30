@@ -10,13 +10,14 @@
 
   function ready() {
     var h = document.querySelector('#root h1');
-    return !!(h && h.textContent.trim());
+    /* the pre-rendered copy (inside [data-ssr]) does not count: wait for the live page */
+    return !!(h && h.textContent.trim() && !h.closest('[data-ssr]'));
   }
 
   function pageName() {
     var og = document.querySelector('meta[property="og:title"]');
     if (/\/design-notes\/(?!index\.html)[^/]+\.html$/.test(location.pathname) && og && og.content) return og.content;
-    return (document.title || '').split(' · ')[0] || 'this page';
+    return (document.title || '').split(' · ')[0].replace(/\s+(UX )?Case Study$/, '') || 'this page';
   }
 
   function css() {

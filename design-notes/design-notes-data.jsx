@@ -34,14 +34,14 @@ const NOTES = {
       { type: 'h2', text: 'Getting Back to Your Thoughts' },
       { type: 'p', text: 'As humans, our brain naturally looks for the easiest, most comfortable solution, but most of the time it isn’t the best one. It’s the one that doesn’t bring out the full potential you could achieve.' },
       { type: 'p', text: 'So, from my perspective, the best way to expand your options is to think first about [what you want to achieve](/design-notes/alignment-happens-before-the-file-opens.html), and then about the possible solutions.' },
-      { type: 'p', text: 'A good way to explore ideas is by creating a mind map. You put your problem in the center and start creating solutions by drawing arrows out from it, like the example below.' },
+      { type: 'p', text: 'A good way to explore ideas is by creating a [mind map](https://en.wikipedia.org/wiki/Mind_map). You put your problem in the center and start creating solutions by drawing arrows out from it, like the example below.' },
       { type: 'image', src: 'assets/turn-off-the-ai-mind-map.jpg', w: 1200, h: 630,
         alt: 'Mind map for an Italian coffee machine: handwritten mind map in a notebook with “Italian Coffee Machine” in the center and arrows to ideas like an app, an e-commerce, coffee blends, social media trends and digital influencers',
         caption: 'A mind map from my notebook: one problem in the center, many paths around it.' },
       { type: 'p', text: 'It might look a bit messy to you, the reader, but when you do it yourself, it’s really easy to follow, and good ideas will definitely show up.' },
 
       { type: 'h2', text: 'Getting Back to Paper' },
-      { type: 'p', text: 'Some people, like me, need to put their ideas on paper to visualize them and not forget anything. These Design Notes are written on paper. My design projects start on paper. My logo sketches, too. It’s a really powerful, and cheap, tool.' },
+      { type: 'p', text: 'Some people, like me, need to put their ideas on paper to visualize them and not forget anything. These Design Notes are written on paper. My design projects start on paper. My [logo sketches](/cases/ladle-slag-model.html), too. It’s a really powerful, and cheap, tool.' },
       { type: 'p', text: 'When you use paper, you’re not afraid of making mistakes. You can just draw another line, or jump to another page and another idea, so your creativity doesn’t get blocked. I also [love drawing](/design-notes/where-creativity-comes-from.html), so I get to combine both. But you don’t need to be an artist to start putting words, blocks and lines on paper. And the most important part: it’s really fun.' },
       { type: 'image', src: 'assets/turn-off-the-ai-paper-sketches.jpg', w: 1200, h: 630,
         alt: 'Retro Café logo sketches: notebook with a pixel-art Retro Café logo drawn on grid paper, coffee cup sketches and markers, with the digital version of the logo on a laptop screen behind it',
@@ -55,7 +55,7 @@ const NOTES = {
       { type: 'image', src: 'assets/turn-off-the-ai-assistant.jpg', w: 1200, h: 630,
         alt: 'Opening an AI assistant: laptop screen showing an AI assistant welcome screen, photographed at an angle',
         caption: 'AI comes in after the thinking, not before it.' },
-      { type: 'p', text: 'My point is to make you think first and decide where you want to go before handing it over to technology. We are humans creating solutions for humans, and this ability to think is what keeps us in the process. At least for now.' },
+      { type: 'p', text: 'My point is to make you think first and decide where you want to go before handing it over to technology. We are humans creating [solutions for humans](https://en.wikipedia.org/wiki/Human-centered_design), and this ability to think is what keeps us in the process. At least for now.' },
 
       { type: 'h2', text: 'Think First, Prompt Later' },
       { type: 'p', text: 'So challenge yourself to leave the computer out at the beginning of the process and start by creating your own solutions. Then compare them with what AI brings. The point is to keep iterating on your process and find the best path to create impactful, different solutions.' },
@@ -119,7 +119,7 @@ const NOTES = {
         caption: 'Design solves problems. Business tells you which problems are worth solving.' },
 
       { type: 'h2', text: '6. Learn a Bit of Code' },
-      { type: 'p', text: 'The last one is to learn more about code. Understanding how things are built helps you understand the real problems you need to solve, talk better with developers, and create better roadmaps and plans for your work. Today design-to-code handoff is part of [how I work](/#practice), and with AI tools the line between designing and building is getting thinner every month.' },
+      { type: 'p', text: 'The last one is to learn more about code. Understanding how things are built helps you understand the real problems you need to solve, talk better with developers, and create better roadmaps and plans for your work. Today design-to-code handoff is part of [how I work](/#practice), and with [AI tools](/design-notes/turn-off-the-ai.html) the line between designing and building is getting thinner every month.' },
       { type: 'image', src: 'assets/breakdown-03-code.jpg', w: 1200, h: 630,
         alt: 'Board section titled 6, Code, with a screenshot of a code editor showing a project and instructions for building a design in code',
         caption: 'You don’t need to become a developer. You need to speak their language.' },
@@ -299,7 +299,7 @@ const NOTES = {
         caption: 'Vinicunca, the Rainbow Mountain in Peru. Some color palettes you only find by getting there.' },
 
       { type: 'h3', text: '2. Cultivate an Art Hobby' },
-      { type: 'p', text: 'I love drawing, and lately I’ve been focusing on [urban sketching](https://urbansketchers.org/). Stepping away from the computer to see the real world through its colors, shapes and shadows, and trying to translate it into a quick, freestyle drawing, trains me to pay attention to my surroundings and to keep asking: how can I simplify this and put it on paper?' },
+      { type: 'p', text: 'I love drawing, and lately I’ve been focusing on [urban sketching](https://urbansketchers.org/). Stepping away from the computer to see the real world through its colors, shapes and shadows, and trying to translate it into a quick, freestyle drawing, trains me to pay attention to my surroundings and to keep asking: how can I simplify this and [put it on paper](/design-notes/turn-off-the-ai.html)?' },
       { type: 'p', text: 'That’s the same question I ask in every design project. Other hobbies work just as well: playing music, singing, making things by hand. They all spark creativity.' },
       { type: 'image', src: 'assets/creativity-urban-sketch-cusco.jpg', w: 1200, h: 630,
         alt: 'Ink urban sketch of the domes of the Iglesia de la Compañía de Jesús held up in front of the real church in Cusco, Peru',
@@ -403,7 +403,7 @@ const NOTES = {
 
       { type: 'h2', text: 'Alignment Is a Practice, Not a Checkbox' },
       { type: 'p', text: 'This is how I work today, and it keeps evolving. Structuring alignment before execution has consistently helped me deliver the right results on the right priorities. It’s a practice that never really ends, but every project makes it a little sharper.' },
-      { type: 'p', text: 'If you’ve ever opened the file too soon, you’re not alone. The difference between a strategist and an executor isn’t talent. It’s the discipline to pause before you build.' },
+      { type: 'p', text: 'If you’ve ever opened the file too soon, you’re not alone. The difference between a strategist and an executor isn’t talent. It’s the discipline to [pause before you build](/design-notes/turn-off-the-ai.html).' },
     ],
   },
 

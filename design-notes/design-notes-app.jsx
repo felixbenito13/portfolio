@@ -124,7 +124,7 @@ function Nav() {
     <nav className={open ? 'nav nav-open' : 'nav'}>
       <div className="shell nav-inner">
         <a href="/" className="nav-brand">
-          <img src="../assets/felix-benito-logo.png?v=2" alt="Felix Benito, design and brand lead, home" className="nav-logo" />
+          <img src="../assets/felix-benito-logo.png?v=2" alt="Felix Benito, design and brand lead, home" className="nav-logo" width="931" height="232" />
         </a>
         <div className="nav-links">
           <a href="/#work" onClick={() => setOpen(false)}>Cases</a>
