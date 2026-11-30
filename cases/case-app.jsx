@@ -344,8 +344,8 @@ function preloadImg(src) { if (src) { const im = new Image(); im.decoding = 'asy
 function GalleryLightbox({ imgs, index, label, onIndex, onClose }) {
   const ref = React.useRef(null);
   const viewRef = React.useRef(null);
-  const [zoom, setZoom] = React.useState(false);
-  const [zoomW, setZoomW] = React.useState(0);
+  /* zoom levels: 0 fits the screen, 1 is the file's original size, 2 is twice that */
+  const [level, setLevel] = React.useState(1);
   const focal = React.useRef(null);
   const drag = React.useRef(null);
   const img = imgs[index];
@@ -358,62 +358,62 @@ function GalleryLightbox({ imgs, index, label, onIndex, onClose }) {
     document.documentElement.style.overflow = 'hidden';
     return () => { document.documentElement.style.overflow = prev; };
   }, []);
-  React.useEffect(() => { setZoom(false); preloadImg(imgs[(index + 1) % N].src); preloadImg(imgs[(index - 1 + N) % N].src); }, [index]);
+  React.useEffect(() => { focal.current = null; setLevel(1); preloadImg(imgs[(index + 1) % N].src); preloadImg(imgs[(index - 1 + N) % N].src); }, [index]);
 
-  /* keep the point under the cursor in place when zooming in */
+  /* keep the point under the cursor in place when zooming; otherwise start at the top, centred */
   React.useLayoutEffect(() => {
     const v = viewRef.current;
     if (!v) return;
-    if (zoom && focal.current) {
-      const im = v.querySelector('img');
+    const im = v.querySelector('img');
+    if (level > 0 && focal.current && im) {
       const f = focal.current;
       v.scrollLeft = Math.max(0, f.px * im.offsetWidth - f.vx);
       v.scrollTop = Math.max(0, f.py * im.offsetHeight - f.vy);
-    } else { v.scrollLeft = 0; v.scrollTop = 0; }
-  }, [zoom, index]);
+    } else { v.scrollTop = 0; v.scrollLeft = Math.max(0, (v.scrollWidth - v.clientWidth) / 2); }
+  }, [level, index]);
 
   const go = (d) => onIndex((index + d + N) % N);
-  const toggleZoom = (e) => {
+  const zoomTo = (next, e) => {
+    next = Math.max(0, Math.min(2, next));
     const v = viewRef.current, im = v && v.querySelector('img');
-    if (!im) return;
-    if (!zoom) {
+    if (im && next > 0) {
       const r = im.getBoundingClientRect(), vr = v.getBoundingClientRect();
-      const cx = e && e.clientX != null && e.detail ? e.clientX : r.left + r.width / 2;
-      const cy = e && e.clientY != null && e.detail ? e.clientY : r.top + r.height / 2;
-      focal.current = { px: (cx - r.left) / r.width, py: (cy - r.top) / r.height, vx: cx - vr.left, vy: cy - vr.top };
-      /* at least twice the fitted size, and never less than the file's own width */
-      const tall = r.height >= vr.height - 4;   /* fitted by height: zoom to the file's width */
-      setZoomW(Math.round(tall ? Math.max(img.w, r.width * 2.5) : Math.max(img.w, r.width * 2, vr.width * 1.2)));
-    }
-    setZoom(!zoom);
+      const useEv = e && e.detail && e.clientX != null;
+      const cx = useEv ? e.clientX : vr.left + vr.width / 2;
+      const cy = useEv ? e.clientY : vr.top + vr.height / 2;
+      focal.current = { px: Math.min(1, Math.max(0, (cx - r.left) / r.width)), py: Math.min(1, Math.max(0, (cy - r.top) / r.height)), vx: cx - vr.left, vy: cy - vr.top };
+    } else focal.current = null;
+    setLevel(next);
   };
   const onKey = (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    else if (e.key === '+' || e.key === '=') { if (!zoom) toggleZoom(); }
-    else if (e.key === '-') { if (zoom) setZoom(false); }
+    else if (e.key === '+' || e.key === '=') zoomTo(level + 1);
+    else if (e.key === '-') zoomTo(level - 1);
   };
-  const swipe = useSwipe(go, !zoom);
-  /* drag to pan with the mouse while zoomed */
-  const onDown = (e) => { swipe.onPointerDown(e); if (zoom && e.pointerType === 'mouse') { drag.current = { x: e.clientX, y: e.clientY, l: viewRef.current.scrollLeft, t: viewRef.current.scrollTop, moved: false }; } };
+  const swipe = useSwipe(go, level === 0);
+  /* drag to pan with the mouse */
+  const onDown = (e) => { swipe.onPointerDown(e); if (level > 0 && e.pointerType === 'mouse') { drag.current = { x: e.clientX, y: e.clientY, l: viewRef.current.scrollLeft, t: viewRef.current.scrollTop, moved: false }; } };
   const onMove = (e) => { const d = drag.current; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) + Math.abs(dy) > 4) d.moved = true; viewRef.current.scrollLeft = d.l - dx; viewRef.current.scrollTop = d.t - dy; };
   const onUp = (e) => { swipe.onPointerUp(e); setTimeout(() => { drag.current = null; }, 0); };
-  const onImgClick = (e) => { if (drag.current && drag.current.moved) return; toggleZoom(e); };
+  const onImgClick = (e) => { if (drag.current && drag.current.moved) return; zoomTo(level === 2 ? 1 : 2, e); };
 
   const caption = img.caption || img.alt;
+  const LEVEL_NAME = ['fit to screen', 'original size', 'zoomed in'];
   return (
-    <dialog ref={ref} className={'cg-lb' + (zoom ? ' is-zoomed' : '')} aria-label={label + ', full screen'}
+    <dialog ref={ref} className={'cg-lb' + (level > 0 ? ' is-zoomed' : '')} aria-label={label + ', full screen'}
             onCancel={(e) => { e.preventDefault(); onClose(); }} onKeyDown={onKey}>
       <div className="cg-lb-bar">
-        <p className="cg-lb-count">{index + 1} of {N}</p>
+        <p className="cg-lb-count">{index + 1} of {N}<span className="cg-lb-level"> · {LEVEL_NAME[level]}</span></p>
         <div className="cg-lb-tools">
-          <button type="button" className="cg-lb-btn" onClick={() => toggleZoom()} aria-pressed={zoom} aria-label={zoom ? 'Zoom out' : 'Zoom in'}>{zoom ? ICON_ZOOM_OUT : ICON_ZOOM_IN}</button>
+          <button type="button" className="cg-lb-btn" onClick={() => zoomTo(level - 1)} disabled={level === 0} aria-label="Zoom out">{ICON_ZOOM_OUT}</button>
+          <button type="button" className="cg-lb-btn" onClick={() => zoomTo(level + 1)} disabled={level === 2} aria-label="Zoom in">{ICON_ZOOM_IN}</button>
           <button type="button" className="cg-lb-btn" onClick={onClose} aria-label="Close full screen">{ICON_CLOSE}</button>
         </div>
       </div>
       <div className="cg-lb-view" ref={viewRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <img key={img.src} src={img.src} alt={img.alt || caption} width={img.w} height={img.h} draggable="false"
-             onClick={onImgClick} style={zoom ? { width: zoomW + 'px' } : undefined} />
+             onClick={onImgClick} style={level > 0 ? { width: img.w * level + 'px' } : undefined} />
       </div>
       <button type="button" className="cg-lb-btn cg-lb-prev" onClick={() => go(-1)} aria-label="Previous image">{ICON_PREV}</button>
       <button type="button" className="cg-lb-btn cg-lb-next" onClick={() => go(1)} aria-label="Next image">{ICON_NEXT}</button>
@@ -429,46 +429,24 @@ function CaseGallery({ s }) {
   const label = s.title || s.galleryLabel || 'Gallery';
   const [i, setI] = React.useState(0);
   const [lb, setLb] = React.useState(false);
-  const stageRef = React.useRef(null);
   const tabsRef = React.useRef(null);
   const openRefs = React.useRef([]);
-  const prevH = React.useRef(null);
 
   const select = (k, focusTab) => {
     k = (k + N) % N;
     if (k === i) return;
-    if (stageRef.current) prevH.current = stageRef.current.offsetHeight;
     setI(k);
     if (focusTab && tabsRef.current) { const t = tabsRef.current.querySelectorAll('[role="tab"]')[k]; if (t) t.focus(); }
   };
 
-  /* smooth height change between images of different proportions */
+  /* keep the active tab in view when the tab row scrolls sideways */
   React.useLayoutEffect(() => {
-    const st = stageRef.current;
-    const from = prevH.current;
-    prevH.current = null;
-    if (st && tabsRef.current) {
-      const t = tabsRef.current.querySelectorAll('[role="tab"]')[i];
-      const row = tabsRef.current;
-      if (t && row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: MOTION_OK ? 'smooth' : 'auto' });
-    }
-    /* switching images is a plain 200 ms fade, no height animation */
+    const row = tabsRef.current;
+    const t = row && row.querySelectorAll('[role="tab"]')[i];
+    if (t && row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: MOTION_OK ? 'smooth' : 'auto' });
   }, [i]);
 
   React.useEffect(() => { preloadImg(imgs[(i + 1) % N].src); }, [i]);
-
-  /* the side arrows cover the image only, not the caption under it */
-  const arrowsRef = React.useRef(null);
-  React.useLayoutEffect(() => {
-    const st = stageRef.current, ar = arrowsRef.current;
-    if (!st || !ar) return;
-    const fit = () => { const f = st.querySelector('.cg-panel.is-on .case-image-frame'); if (f) { ar.style.height = f.offsetHeight + 'px'; ar.classList.toggle('is-tall', f.offsetHeight > window.innerHeight * 0.9); } };
-    fit();
-    if (!('ResizeObserver' in window)) return;
-    const ro = new ResizeObserver(fit);
-    ro.observe(st);
-    return () => ro.disconnect();
-  }, [i]);
 
   const onKeyDown = (e) => {
     if (lb) return;
@@ -489,38 +467,27 @@ function CaseGallery({ s }) {
                   onClick={() => select(k)}>{m.tab}</button>
         ))}
       </div>
-      <div className="cg-stage" ref={stageRef} {...swipe}>
-        {imgs.map((m, k) => {
-          const cap = m.caption || m.alt;
-          const imgStyle = { maxWidth: m.maxWidth && /px$/.test(m.maxWidth) ? m.maxWidth : Math.min(m.w, 1800) + 'px' };
-          return (
+      <div className="cg-main">
+        <button type="button" className="cg-arrow cg-prev" onClick={() => select(i - 1)} aria-label="Previous image" aria-controls={uid + '-p' + ((i - 1 + N) % N)}>{ICON_PREV}</button>
+        <div className="cg-box" {...swipe}>
+          {imgs.map((m, k) => (
             <div key={k} role="tabpanel" id={uid + '-p' + k} aria-labelledby={uid + '-t' + k}
                  className={'cg-panel' + (k === i ? ' is-on' : '')} aria-hidden={k === i ? undefined : 'true'}>
-              <figure className={'case-image' + (m.flush ? ' flush' : '')}>
-                <div className="case-image-frame">
-                  <button type="button" className="cg-open" ref={(el) => (openRefs.current[k] = el)}
-                          tabIndex={k === i ? 0 : -1} onClick={() => setLb(true)}>
-                    {withWebp(m, <img src={m.src} alt={imgAltFor(s.title, m)} width={m.w} height={m.h}
-                         loading={k === 0 ? undefined : 'lazy'} decoding="async" style={imgStyle} />)}
-                    <span className="sr-only">, open full screen</span>
-                  </button>
-                </div>
-                <figcaption className="cg-foot">
-                  <span className="cg-caption">{cap}</span>
-                  <span className="cg-count">{k + 1} of {N}</span>
-                </figcaption>
-                {m.note && <p className="case-image-note">{m.note}</p>}
-              </figure>
+              <button type="button" className="cg-open" ref={(el) => (openRefs.current[k] = el)}
+                      tabIndex={k === i ? 0 : -1} onClick={() => setLb(true)}>
+                {withWebp(m, <img src={m.src} alt={imgAltFor(s.title, m)} width={m.w} height={m.h}
+                     loading={k === 0 ? undefined : 'lazy'} decoding="async" />)}
+                <span className="sr-only">, open full screen</span>
+              </button>
             </div>
-          );
-        })}
-        <div className="cg-arrows" ref={arrowsRef}>
-          <div className="cg-arrows-in">
-            <button type="button" className="cg-arrow" onClick={() => select(i - 1)} aria-label="Previous image" aria-controls={uid + '-p' + ((i - 1 + N) % N)}>{ICON_PREV}</button>
-            <button type="button" className="cg-arrow" onClick={() => select(i + 1)} aria-label="Next image" aria-controls={uid + '-p' + ((i + 1) % N)}>{ICON_NEXT}</button>
-          </div>
+          ))}
+          <span className="cg-hint" aria-hidden="true">{ICON_ZOOM_IN}</span>
         </div>
+        <button type="button" className="cg-arrow cg-next" onClick={() => select(i + 1)} aria-label="Next image" aria-controls={uid + '-p' + ((i + 1) % N)}>{ICON_NEXT}</button>
+        <p className="cg-caption">{img.caption || img.alt}</p>
+        <p className="cg-count">{i + 1} of {N}</p>
       </div>
+      {img.note && <p className="case-image-note">{img.note}</p>}
       {lb && (
         <GalleryLightbox imgs={imgs} index={i} label={label}
                          onIndex={(k) => setI(k)}
