@@ -156,3 +156,8 @@ h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Inter Tight', system-ui, s
   .pf-dl, .pf-dl-icon, .pf-dl-meta { transition: none; }
   .pf-dl:hover .pf-dl-icon { transform: none; }
 }
+
+/* logo cards of clients with a published case link to it */
+.lm-link { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; color: inherit; }
+.lm-link:focus-visible { outline-offset: -4px; }
+.lm-row:focus-within .lm-track { animation-play-state: paused; }

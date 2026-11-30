@@ -16,6 +16,11 @@ ROW_1 = [('Audi', 'client-logo-audi.svg'), ('Coca-Cola', 'client-logo-coca-cola.
 ROW_2 = [('Kraft Heinz', 'client-logo-kraft-heinz.png'), ('CI&T', 'client-logo-ciandt'), ('RHI Magnesita', 'client-logo-rhi-magnesita.png'),
          ('The SF Team', 'client-logo-sf-team'), ('Ourofino', 'client-logo-ourofino.png'), ('Ice Kiss', 'client-logo-ice-kiss.png')]
 
+# clients with a published case: their logo card links to it
+CASE_LINKS = {'Audi': '/cases/audi-onboarding.html', 'Coca-Cola': '/cases/coke-ko-boss.html',
+              'PharosGraph': '/cases/pharosgraph.html', 'RHI Magnesita': '/cases/ladle-slag-model.html',
+              'Kraft Heinz': '/cases/sales-tech-ecosystem.html'}
+
 CARD_W, CARD_H, GAP = 320, 176, 16          # desktop card, used for the size maths
 MAX_W, MAX_H = 0.55 * CARD_W, 64            # brief: 55% of the card, 64 px tall
 AREA = 7200                                 # target visual area in px² at desktop size
@@ -63,8 +68,15 @@ def row_html(items, cls):
             original = copy == 0 and i < n
             li = '<li class="lm-card"%s>' % ('' if original else ' aria-hidden="true" data-dup')
             alt = name if original else ''
-            out.append('          %s<img src="assets/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async" style="--w: %s%%" /></li>'
-                       % (li, fname, alt.replace('&', '&amp;'), w, h, pct))
+            img = '<img src="assets/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async" style="--w: %s%%" />' % (
+                fname, alt.replace('&', '&amp;'), w, h, pct)
+            href = CASE_LINKS.get(name)
+            if href:
+                # copies are hidden from assistive tech, so they must not take keyboard focus either
+                label = '%s case study' % name.replace('&', '&amp;')
+                img = '<a class="lm-link" href="%s"%s>%s</a>' % (
+                    href, ' aria-label="%s"' % label if original else ' tabindex="-1"', img.replace('alt="%s"' % alt.replace('&', '&amp;'), 'alt=""') if original else img)
+            out.append('          %s%s</li>' % (li, img))
     out += ['        </ul>', '      </div>']
     return out
 
