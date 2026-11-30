@@ -48,7 +48,7 @@
     #curtain { display: none; }
     html.curtain, html.curtain body { overflow: hidden; }
     html.curtain #curtain { position: fixed; inset: 0; z-index: 10000; background: #0A0A0A; display: flex; align-items: center; justify-content: center; padding: 0 24px; pointer-events: none;
-      animation: curtainUp 700ms cubic-bezier(0.77, 0, 0.18, 1) 1400ms both; will-change: transform; }
+      animation: curtainUp 700ms cubic-bezier(0.77, 0, 0.18, 1) 3200ms both; will-change: transform; }
     @keyframes curtainUp { from { transform: translateY(0); } to { transform: translateY(-100%); } }
     #curtain .cw { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     #curtain .cs { width: 31px; height: 28px; background: url("data:image/png;base64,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") center / contain no-repeat; }
@@ -57,8 +57,8 @@
     #curtain.go .ct i { opacity: 1; transition: opacity 1ms linear var(--d); }
     #curtain .cb { display: block; width: 120px; height: 1px; background: rgba(201, 33, 43, .22); overflow: hidden; }
     #curtain .cb b { display: block; height: 100%; width: 100%; background: #C9212B; transform: scaleX(0); transform-origin: left center; }
-    #curtain.go .cb b { transform: scaleX(.85); transition: transform 1200ms cubic-bezier(.2, .7, .3, 1); }
-    #curtain.full .cb b { transform: scaleX(1); transition: transform 180ms ease-out; }
+    #curtain.go .cb b { transform: scaleX(1); transition: transform 2400ms linear; }   /* full when the reading pause ends */
+    #curtain.full .cb b { transform: scaleX(1); }
     @media (max-width: 600px) {
       #curtain .ct .cl { display: block; }
       #curtain .ct .sp { display: none; }
@@ -68,7 +68,7 @@
   /* Curtain loader: home only, first visit of the session, never with reduced motion.
      The markup sits at the top of <body> and stays hidden unless this adds html.curtain,
      so if anything fails the page shows normally. The exit runs as a CSS animation
-     (1.4 s at the latest) and is brought forward once the page has loaded and 0.9 s passed. */
+     (3.2 s at the latest) and is brought forward once the page has loaded and 2.4 s passed. */
   (function () {
     var show = false;
     try {
@@ -80,7 +80,7 @@
       }
     } catch (e) { show = false; }
     if (!show) return;
-    var root = document.documentElement, MIN = 900, MAX = 1400, EXIT = 700;
+    var root = document.documentElement, MIN = 2400, MAX = 3200, EXIT = 700;   /* typing ~1.3 s, then 1.1 s to read */
     root.classList.add('curtain');
     var el = null, t0 = 0, loaded = false, early = false, gone = false;
     function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
@@ -109,13 +109,13 @@
       maybe();
     };
     window.addEventListener('load', function () { loaded = true; if (el) maybe(); });
-    setTimeout(done, 4000);
+    setTimeout(done, 4800);
   })();
   </script>
 </head>
 <body>
 <!-- Curtain loader: hidden unless the head script adds html.curtain (home, first visit of the session) -->
-<div id="curtain" aria-hidden="true"><div class="cw"><span class="cs"></span><p class="ct"><span class="cl"><i style="--d:0ms">P</i><i style="--d:15ms">u</i><i style="--d:29ms">l</i><i style="--d:44ms">l</i><i style="--d:59ms">i</i><i style="--d:73ms">n</i><i style="--d:88ms">g</i><i style="--d:102ms">&nbsp;</i><i style="--d:117ms">t</i><i style="--d:132ms">h</i><i style="--d:146ms">e</i><i style="--d:161ms">&nbsp;</i><i style="--d:176ms">e</i><i style="--d:190ms">s</i><i style="--d:205ms">p</i><i style="--d:220ms">r</i><i style="--d:234ms">e</i><i style="--d:249ms">s</i><i style="--d:263ms">s</i><i style="--d:278ms">o</i><i style="--d:293ms">.</i><i class="sp" style="--d:307ms">&nbsp;</i></span><span class="cl"><i style="--d:322ms">L</i><i style="--d:337ms">o</i><i style="--d:351ms">a</i><i style="--d:366ms">d</i><i style="--d:380ms">i</i><i style="--d:395ms">n</i><i style="--d:410ms">g</i><i style="--d:424ms">&nbsp;</i><i style="--d:439ms">t</i><i style="--d:454ms">h</i><i style="--d:468ms">e</i><i style="--d:483ms">&nbsp;</i><i style="--d:498ms">p</i><i style="--d:512ms">i</i><i style="--d:527ms">x</i><i style="--d:541ms">e</i><i style="--d:556ms">l</i><i style="--d:571ms">s</i><i style="--d:585ms">.</i></span></p><span class="cb"><b></b></span></div></div>
+<div id="curtain" aria-hidden="true"><div class="cw"><span class="cs"></span><p class="ct"><span class="cl"><i style="--d:0ms">P</i><i style="--d:25ms">u</i><i style="--d:50ms">l</i><i style="--d:75ms">l</i><i style="--d:100ms">i</i><i style="--d:125ms">n</i><i style="--d:150ms">g</i><i style="--d:175ms">&nbsp;</i><i style="--d:200ms">t</i><i style="--d:225ms">h</i><i style="--d:250ms">e</i><i style="--d:275ms">&nbsp;</i><i style="--d:300ms">e</i><i style="--d:325ms">s</i><i style="--d:350ms">p</i><i style="--d:375ms">r</i><i style="--d:400ms">e</i><i style="--d:425ms">s</i><i style="--d:450ms">s</i><i style="--d:475ms">o</i><i style="--d:500ms">.</i><i class="sp" style="--d:775ms">&nbsp;</i></span><span class="cl"><i style="--d:800ms">L</i><i style="--d:825ms">o</i><i style="--d:850ms">a</i><i style="--d:875ms">d</i><i style="--d:900ms">i</i><i style="--d:925ms">n</i><i style="--d:950ms">g</i><i style="--d:975ms">&nbsp;</i><i style="--d:1000ms">t</i><i style="--d:1025ms">h</i><i style="--d:1050ms">e</i><i style="--d:1075ms">&nbsp;</i><i style="--d:1100ms">p</i><i style="--d:1125ms">i</i><i style="--d:1150ms">x</i><i style="--d:1175ms">e</i><i style="--d:1200ms">l</i><i style="--d:1225ms">s</i><i style="--d:1250ms">.</i></span></p><span class="cb"><b></b></span></div></div>
 <script>window.__curtainStart && window.__curtainStart();</script>
 
 <a class="skip-link" href="#main">Skip to content</a>
