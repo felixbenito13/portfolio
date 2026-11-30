@@ -34,11 +34,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="motion.css?v=10" />
+<link rel="stylesheet" href="motion.css?v=11" />
 <link rel="stylesheet" href="a11y.css?v=2" />
 <script>try{window.__videosPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},6000)}}catch(e){}</script>
 <script src="./support.js" defer></script>
-<script src="motion.js?v=3" defer></script>
+<script src="motion.js?v=4" defer></script>
 <script src="a11y.js?v=3" defer></script>
 <script src="portrait.js?v=3" defer></script>
 <script src="latest-note.js?v=2" defer></script>
@@ -577,9 +577,6 @@
       <p style="color: #6B6A66; font-size: 17px; max-width: 42ch; line-height: 1.5">Designers, developers, PMs and clients who’ve seen my work close-up. Pulled from LinkedIn recommendations.</p>
     </div>
     <div data-r="quotes-wrap" style="position: relative">
-      <div data-r="quotes-bg" aria-hidden="true">
-        <sc-for list="{{ testimonials }}" as="q" hint-placeholder-count="5"><span>{{ q.org }}</span></sc-for>
-      </div>
       <div data-r="quotes" tabindex="0" role="region" aria-label="Recommendations, scroll sideways or use the arrows below" style="position: relative; display: flex; gap: 56px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px">
         <sc-for list="{{ testimonials }}" as="q" hint-placeholder-count="5">
         <div data-r="quote" style="flex: 0 0 min(720px, 84vw); scroll-snap-align: start; display: flex; flex-direction: column; gap: 22px; padding-right: 8px">

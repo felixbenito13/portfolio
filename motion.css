@@ -50,11 +50,8 @@ html.motion .fx.in:hover img, html.motion .fx.in:hover video { transform: scale(
   [data-r="cv-split"] h2 { font-size: clamp(44px, 4.6vw, 76px) !important; }
 }
 
-/* ── 7 · Testimonials: a track you scroll sideways, the backdrop follows ──────── */
+/* ── 7 · Testimonials: a track you scroll sideways ─────────────────────────────── */
 [data-r="quotes"]::-webkit-scrollbar { display: none; }
-[data-r="quotes-bg"] { position: absolute; left: 0; right: 0; top: -8px; height: 100%; pointer-events: none; overflow: hidden; }
-[data-r="quotes-bg"] > span { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: clamp(120px, 19vw, 300px); line-height: .85; letter-spacing: -.04em; color: rgba(139,26,31,.07); white-space: nowrap; opacity: 0; transition: opacity 1.6s ease; }
-[data-r="quotes-bg"] > span.on { opacity: 1; }
 [data-r="quote"] { transition: opacity .6s ease; }
 [data-r="quotes"].ready [data-r="quote"]:not(.cur) { opacity: .38; }
 [data-r="quotes-nav"] { display: flex; align-items: center; gap: 16px; margin-top: 36px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .08em; color: #6B6A66; }
@@ -63,7 +60,7 @@ html.motion .fx.in:hover img, html.motion .fx.in:hover video { transform: scale(
 [data-r="quotes-nav"] button:disabled { opacity: .3; cursor: default; background: transparent; color: #0E0E0E; border-color: rgba(0,0,0,.18); }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-r="quotes-bg"] > span, [data-r="quote"], .btn-fill, .btn-fill::before { transition: none; }
+  [data-r="quote"], .btn-fill, .btn-fill::before { transition: none; }
 }
 [data-r="quotes"] { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%); }
 

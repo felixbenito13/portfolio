@@ -111,7 +111,6 @@
     var track = document.querySelector('[data-r="quotes"]');
     if (!track) return;
     var cards = [].slice.call(track.querySelectorAll('[data-r="quote"]'));
-    var bg = [].slice.call(document.querySelectorAll('[data-r="quotes-bg"] > span'));
     var count = document.querySelector('[data-r="quotes-count"]');
     var prev = document.querySelector('[data-r="quotes-nav"] [data-dir="-1"]');
     var next = document.querySelector('[data-r="quotes-nav"] [data-dir="1"]');
@@ -125,7 +124,6 @@
       if (best === cur) return;
       cur = best;
       cards.forEach(function (c, i) { c.classList.toggle('cur', i === best); });
-      bg.forEach(function (b, i) { b.classList.toggle('on', i === best); });
       if (count) count.textContent = pad(best + 1) + ' of ' + pad(cards.length);
       if (prev) prev.disabled = best === 0;
       if (next) next.disabled = best === cards.length - 1;
