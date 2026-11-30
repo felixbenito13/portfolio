@@ -100,6 +100,7 @@ function CaseProgress({ c }) {
       const show = hero ? hero.getBoundingClientRect().bottom < 64 : false;
       let n = '', label = '';
       heads.forEach((h) => {
+        if (h.closest('.cg-slide-text') && !h.closest('.cg-slide-text.is-on')) return;   /* inactive gallery slides */
         if (h.getBoundingClientRect().top < window.innerHeight * 0.4) {
           n = h.getAttribute('data-n') || n; label = h.getAttribute('data-title') || label;
         }
@@ -442,7 +443,7 @@ function CaseGallery({ s }) {
 
   /* after a change, bring the new image's top into view right under the bar */
   const revealTop = () => {
-    const box = boxRef.current, bar = barRef.current;
+    const box = textRef.current || boxRef.current, bar = barRef.current;
     if (!box || !bar) return;
     const under = stickyTop() + bar.offsetHeight;
     const t = box.getBoundingClientRect().top;
@@ -485,6 +486,9 @@ function CaseGallery({ s }) {
   }, [i]);
 
   React.useEffect(() => { preloadImg(imgs[(i + 1) % N].src); }, [i]);
+  /* slide galleries: let the case progress strip pick up the new slide title */
+  React.useEffect(() => { if (s.slides) window.dispatchEvent(new Event('scroll')); }, [i]);
+  const textRef = React.useRef(null);
 
   const onKeyDown = (e) => {
     if (lb) return;
@@ -514,6 +518,19 @@ function CaseGallery({ s }) {
         </div>
       </div>
       <div className="cg-main">
+        {s.slides && (
+          <div className="cg-slides-text" ref={textRef} {...swipe}>
+            {s.slides.map((x, k) => (
+              <div key={k} className={'cg-slide-text' + (k === i ? ' is-on' : '')} aria-hidden={k === i ? undefined : 'true'}>
+                <div className="case-section-head" data-n={x.n || ''} data-title={x.title || ''}>
+                  <span className="case-section-n">{x.n}</span>
+                  <h3 className="case-slide-title">{x.title}</h3>
+                </div>
+                {x.body && <p className="case-p case-lede">{x.body}</p>}
+              </div>
+            ))}
+          </div>
+        )}
         <div className="cg-box" ref={boxRef} {...swipe}>
           {imgs.map((m, k) => (
             <div key={k} role="tabpanel" id={uid + '-p' + k} aria-labelledby={uid + '-t' + k}
@@ -703,8 +720,36 @@ function imgAltFor(sectionTitle, img) {
   return base || '';
 }
 
+/* consecutive sections with the same slideGroup become one navigable gallery (type 'slides') */
+function groupSlides(sections) {
+  const out = [];
+  sections.forEach((s) => {
+    const last = out[out.length - 1];
+    if (s.slideGroup && last && last.type === 'slides' && last.group === s.slideGroup) last.slides.push(s);
+    else if (s.slideGroup) out.push({ type: 'slides', group: s.slideGroup, title: s.groupTitle, slides: [s] });
+    else out.push(s);
+  });
+  return out;
+}
+
+function SlidesSection({ s }) {
+  const g = { title: s.title, galleryLabel: s.title, slides: s.slides,
+              images: s.slides.map((x) => Object.assign({}, x.images[0], { tab: x.tab })) };
+  return (
+    <section className="case-section case-slides">
+      <div className="shell">
+        <SectionHeader n="" title={s.title} />
+        <div className="case-section-body">
+          <CaseGallery s={g} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function renderSection(s, i) {
   switch (s.type) {
+    case 'slides':     return <SlidesSection    key={i} s={s} />;
     case 'text':       return <TextSection      key={i} s={s} />;
     case 'imageRow':   return <ImageRowSection  key={i} s={s} />;
     case 'kpis':       return <KpisSection      key={i} s={s} />;
@@ -828,7 +873,7 @@ function CaseApp() {
       <main id="main" tabIndex={-1}>
         <CaseHero c={c} />
         <div className="case-main">
-          {c.sections.map((s, i) => renderSection(s, i))}
+          {groupSlides(c.sections).map((s, i) => renderSection(s, i))}
         </div>
         <CaseNav c={c} />
       </main>
