@@ -68,7 +68,8 @@
 
   function zoneOf(target) {
     if (!target || !target.closest) return 'main';
-    if (target.closest('[data-r="nav-logo"], [data-r="nav-links"] a')) return 'logo';   /* logo and menu: looking up at them */
+    if (target.closest('[data-r="nav-logo"]')) return 'logo';            /* logo, top left: looks up and to the left */
+    if (target.closest('[data-r="nav-links"] a')) return 'side';         /* menu, top right: looks to the right */
     if (target.closest('[data-r="hero-cta"] a')) return 'smile';
     if (target.closest('[data-r="hero-photo"]')) return 'main';
     if (target.closest('[data-r="hero"] > div:last-child')) return 'side';
