@@ -787,7 +787,7 @@ const CASES = {
         images: [
           { src: 'assets/kraft-heinz-okrs.png', webp: true, w: 1200, h: 560, caption: 'OKRs', alt: 'Kraft Heinz Sales Tech: three OKRs measured from day one, time saved, user adoption and employee satisfaction.' },
           { src: 'assets/kraft-heinz-approach.png', webp: true, w: 1200, h: 1000, caption: 'Approach', alt: 'Kraft Heinz Sales Tech: CI&T delivery cycle with digital portfolio, discovery, lean delivery, hypothesis testing and accrued results around business impact.' },
-          { src: 'assets/kraft-heinz-operations-cadence.jpg', w: 1024, h: 700, caption: 'Operations cadence', wide: true },
+          { src: 'assets/kraft-heinz-operations.jpg', webp: true, w: 1337, h: 914, caption: 'Operations cadence', wide: true },
         ],
       },
       { type: 'imageRow', gallery: true, n: '05', title: 'System map & architecture', cols: 2,
@@ -796,7 +796,7 @@ const CASES = {
           { src: 'assets/kraft-heinz-system-map.jpg', tab: 'System map', w: 768, h: 529,          caption: 'System map' },
           { src: 'assets/kraft-heinz-team-stakeholders.jpg', tab: 'Team', w: 768, h: 444,            caption: 'Team and stakeholders' },
           { src: 'assets/kraft-heinz-architecture.jpg', tab: 'Architecture', w: 768, h: 401,    caption: 'Architecture across Sell-In, Sell-Out, Execution' },
-          { src: 'assets/kraft-heinz-rollout-plan.jpg', tab: 'Roll-out', w: 768, h: 220,   caption: 'Roll-out plan, France and Brazil first' },
+          { src: 'assets/kraft-heinz-rollout.jpg', tab: 'Roll-out', webp: true, w: 2392, h: 683,   caption: 'Roll-out plan, France and Brazil first' },
         ],
       },
       { type: 'callout', kind: 'leadership', title: 'Cross-functional workshops as the unlock',
