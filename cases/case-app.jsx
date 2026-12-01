@@ -244,6 +244,95 @@ function CaseImpact({ impact }) {
   );
 }
 
+/* Full-width illustrated band with layered parallax (Coca-Cola case).
+   The SVG is fetched and placed inline so its layer groups can move; if it cannot load,
+   the flat PNG shows instead. Layers move only while the band is on screen, never with
+   reduced motion. The SVG grain filter is swapped for a light PNG texture, which scrolls far cheaper. */
+const PARALLAX_LAYERS = [['layer-sky', 0.10], ['layer-far', 0.20], ['layer-mid', 0.35], ['layer-ground', 0.50], ['layer-main', 0.50], ['layer-foreground', 0.75]];
+function ParallaxBand({ p }) {
+  const bandRef = React.useRef(null);
+  const hostRef = React.useRef(null);
+  const [state, setState] = React.useState('pending');   // pending | svg | fallback
+
+  React.useEffect(() => {
+    let alive = true, io = null, raf = 0, onScroll = null;
+    fetch(p.svg).then((r) => (r.ok ? r.text() : Promise.reject(new Error('svg')))).then((txt) => {
+      if (!alive) return;
+      const host = hostRef.current;
+      const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+      const src = doc.documentElement;
+      if (!src || src.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error('svg');
+      const vb = src.getAttribute('viewBox') || '0 0 1920 1080';
+      const defs = src.querySelector('defs');
+      /* one SVG per layer, stacked: each sits in its own composited box, so moving it
+         never repaints the drawing (much smoother than moving groups inside one SVG) */
+      const NS = 'http://www.w3.org/2000/svg';
+      const ids = [].slice.call(src.children).filter((n) => n.id && n.id.indexOf('layer-') === 0).map((n) => n.id);
+      const moving = {};
+      PARALLAX_LAYERS.forEach(([id, k]) => { moving[id] = k; });
+      const wraps = [];
+      host.textContent = '';
+      ids.forEach((id, idx) => {
+        if (id === 'layer-grain' && p.grain) return;   /* replaced by the PNG texture */
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', vb);
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        svg.setAttribute('focusable', 'false');
+        svg.setAttribute('aria-hidden', 'true');
+        if (idx === 0 && defs) svg.appendChild(document.importNode(defs, true));   /* gradients live in the first one, ids are page wide */
+        svg.appendChild(document.importNode(src.querySelector('#' + id), true));
+        const wrap = document.createElement('div');
+        wrap.className = 'cp-layer';
+        wrap.setAttribute('data-layer', id);
+        wrap.appendChild(svg);
+        host.appendChild(wrap);
+        if (moving[id] != null) wraps.push([wrap, moving[id]]);
+      });
+      host.setAttribute('role', 'img');
+      host.setAttribute('aria-label', p.label);
+      setState('svg');
+      if (!MOTION_OK) return;
+      const band = bandRef.current;
+      const update = () => {
+        raf = 0;
+        const r = band.getBoundingClientRect(), vh = window.innerHeight;
+        const d = (r.top + r.height / 2) - vh / 2;
+        const n = Math.max(-1, Math.min(1, d / ((vh + r.height) / 2)));
+        /* the closest layer moves at most 80 px (less on short bands); the others in proportion */
+        const maxPx = Math.min(80, r.height * 0.1);
+        wraps.forEach(([el, k]) => { el.style.transform = 'translate3d(0,' + (n * maxPx * k / 0.75).toFixed(2) + 'px,0)'; });
+      };
+      onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+      io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll(); }
+        else { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+      });
+      io.observe(band);
+    }).catch(() => { if (alive) setState('fallback'); });
+    return () => {
+      alive = false;
+      if (io) io.disconnect();
+      if (onScroll) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const flat = (
+    <picture>
+      <source srcSet={p.fallback.replace(/\.png$/, '.webp')} type="image/webp" />
+      <img className="cp-flat" src={p.fallback} alt={p.label} width="1920" height="1080" decoding="async" />
+    </picture>
+  );
+  return (
+    <section className={'case-parallax is-' + state} ref={bandRef}>
+      <div className="cp-host" ref={hostRef} />
+      {state === 'fallback' && flat}
+      {state === 'pending' && <noscript>{flat}</noscript>}
+      {p.grain && state === 'svg' && <div className="cp-grain" aria-hidden="true" style={{ backgroundImage: 'url(' + p.grain + ')' }} />}
+    </section>
+  );
+}
+
 function CaseHero({ c }) {
   return (
     <header className="case-hero">
@@ -872,6 +961,7 @@ function CaseApp() {
       <CaseProgress c={c} />
       <main id="main" tabIndex={-1}>
         <CaseHero c={c} />
+        {c.parallax && <ParallaxBand p={c.parallax} />}
         <div className="case-main">
           {groupSlides(c.sections).map((s, i) => renderSection(s, i))}
         </div>

@@ -819,3 +819,13 @@ html.motion .clip-quick.in { opacity: 1; }
 .case-slides .case-section-body > .cg { grid-column: 1 / -1; }
 @media (prefers-reduced-motion: reduce) { .cg-slide-text, .cg-slide-text.is-on { transition: none; } }
 @media (max-width: 720px) { .cg-slide-text > .case-lede { margin-left: 0; } }
+
+/* ─── Illustrated parallax band (Coca-Cola) ──────────────────────────────── */
+.case-parallax { position: relative; width: 100%; height: 70vh; min-height: 480px; max-height: 760px; overflow: hidden; background: #7A0A12; }
+.case-parallax .cp-host, .case-parallax .cp-host svg, .case-parallax picture, .case-parallax .cp-flat { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.case-parallax .cp-flat { object-fit: cover; }
+.case-parallax .cp-host svg g[id^="layer-"] { will-change: transform; }
+.case-parallax .cp-grain { position: absolute; inset: 0; pointer-events: none; background-size: 180px 180px; opacity: .35; mix-blend-mode: overlay; }
+@media (max-width: 720px) { .case-parallax { height: 50vh; min-height: 0; max-height: none; } }
+.case-parallax .cp-layer { position: absolute; inset: 0; will-change: transform; }
+.case-parallax .cp-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }

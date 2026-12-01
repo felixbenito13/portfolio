@@ -434,6 +434,8 @@ const CASES = {
     year: '2024',
     title: 'A B2B buying tool for Coca-Cola bottlers',
     subtitle: 'Redesigning the bottler buying experience across five LATAM countries, design system, branding, and migrating Equipment Maintenance out of a WhatsApp bot into the app.',
+    parallax: { svg: 'assets/coca-cola-parallax.svg', fallback: 'assets/coca-cola-scene-v2.png', grain: 'assets/coca-cola-grain.png',
+                label: 'Illustration of a Latin American corner store with crates of bottles and a delivery truck at sunset' },
     impact: { to: 'Results', items: [{ value: '+6%', label: 'Conversion lift after launch' }, { value: '65 → 85', label: 'Usability score (SUS), poor to excellent' }, { value: '23', label: 'New features shipped' }] },
     cover: '',
     meta: [
