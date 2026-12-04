@@ -244,63 +244,88 @@ function CaseImpact({ impact }) {
   );
 }
 
-/* Full-width illustrated band with layered parallax (Coca-Cola case).
-   The SVG is fetched and placed inline so its layer groups can move; if it cannot load,
-   the flat PNG shows instead. Layers move only while the band is on screen, never with
-   reduced motion. The SVG grain filter is swapped for a light PNG texture, which scrolls far cheaper. */
-const PARALLAX_LAYERS = [['layer-sky', 0.10], ['layer-far', 0.20], ['layer-mid', 0.35], ['layer-ground', 0.50], ['layer-main', 0.50], ['layer-foreground', 0.75]];
+/* Full-width illustrated band with layered parallax, one per case (data: c.parallax).
+   The SVG is fetched only when the band gets near the screen, then split into one SVG per layer,
+   stacked: each layer sits in its own composited box, so moving it never repaints the drawing.
+   layer-grain (texture and vignette) stays still on top; its overlay noise blends with the scene
+   through its own wrapper, and is left out on phones to keep scrolling light.
+   If the SVG cannot load, the flat WebP shows instead. Nothing moves with reduced motion. */
+const PARALLAX_LAYERS = { 'layer-sky': 0.10, 'layer-far': 0.20, 'layer-mid': 0.35, 'layer-ground': 0.50, 'layer-main': 0.50, 'layer-foreground': 0.75 };
+const SVG_NS = 'http://www.w3.org/2000/svg';
 function ParallaxBand({ p }) {
   const bandRef = React.useRef(null);
   const hostRef = React.useRef(null);
   const [state, setState] = React.useState('pending');   // pending | svg | fallback
 
   React.useEffect(() => {
-    let alive = true, io = null, raf = 0, onScroll = null;
-    fetch(p.svg).then((r) => (r.ok ? r.text() : Promise.reject(new Error('svg')))).then((txt) => {
-      if (!alive) return;
-      const host = hostRef.current;
+    const band = bandRef.current;
+    let alive = true, near = null, io = null, raf = 0, onScroll = null;
+
+    const build = (txt) => {
       const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
       const src = doc.documentElement;
       if (!src || src.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error('svg');
       const vb = src.getAttribute('viewBox') || '0 0 1920 1080';
-      const defs = src.querySelector('defs');
-      /* one SVG per layer, stacked: each sits in its own composited box, so moving it
-         never repaints the drawing (much smoother than moving groups inside one SVG) */
-      const NS = 'http://www.w3.org/2000/svg';
-      const ids = [].slice.call(src.children).filter((n) => n.id && n.id.indexOf('layer-') === 0).map((n) => n.id);
-      const moving = {};
-      PARALLAX_LAYERS.forEach(([id, k]) => { moving[id] = k; });
-      const wraps = [];
+      const lite = window.matchMedia && window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
+      const host = hostRef.current;
       host.textContent = '';
-      ids.forEach((id, idx) => {
-        if (id === 'layer-grain' && p.grain) return;   /* replaced by the PNG texture */
-        const svg = document.createElementNS(NS, 'svg');
+      const make = (cls, nodes, layerId) => {
+        const svg = document.createElementNS(SVG_NS, 'svg');
         svg.setAttribute('viewBox', vb);
         svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
         svg.setAttribute('focusable', 'false');
         svg.setAttribute('aria-hidden', 'true');
-        if (idx === 0 && defs) svg.appendChild(document.importNode(defs, true));   /* gradients live in the first one, ids are page wide */
-        svg.appendChild(document.importNode(src.querySelector('#' + id), true));
+        nodes.forEach((n) => svg.appendChild(document.importNode(n, true)));
         const wrap = document.createElement('div');
-        wrap.className = 'cp-layer';
-        wrap.setAttribute('data-layer', id);
+        wrap.className = cls;
+        if (layerId) wrap.setAttribute('data-layer', layerId);
         wrap.appendChild(svg);
         host.appendChild(wrap);
-        if (moving[id] != null) wraps.push([wrap, moving[id]]);
+        return wrap;
+      };
+      const moving = [];
+      const top = [].slice.call(src.children);
+      const defs = top.filter((n) => n.nodeName.toLowerCase() === 'defs');
+      let first = true;
+      top.forEach((g) => {
+        if (!g.id || g.id.indexOf('layer-') !== 0) return;
+        if (g.id === 'layer-grain') {
+          /* split the grain layer: overlay noise blends through its wrapper, the rest is plain */
+          const kids = [].slice.call(g.children);
+          const blend = kids.filter((n) => /mix-blend-mode:\s*overlay/.test(n.getAttribute('style') || ''));
+          const plain = kids.filter((n) => blend.indexOf(n) < 0);
+          make('cp-layer cp-still', plain, 'layer-grain');
+          if (!lite && blend.length) {
+            blend.forEach((n) => n.setAttribute('style', (n.getAttribute('style') || '').replace(/mix-blend-mode:\s*overlay;?/, '')));
+            make('cp-layer cp-still cp-overlay', blend, 'layer-grain-noise');
+          }
+          return;
+        }
+        /* gradients and filters are page wide by id, so the shared defs go in the first layer only */
+        const wrap = make('cp-layer', (first ? defs : []).concat([g]), g.id);
+        first = false;
+        if (PARALLAX_LAYERS[g.id] != null) moving.push([wrap, PARALLAX_LAYERS[g.id]]);
       });
       host.setAttribute('role', 'img');
       host.setAttribute('aria-label', p.label);
-      setState('svg');
-      if (!MOTION_OK) return;
-      const band = bandRef.current;
+      return moving;
+    };
+
+    const start = (moving) => {
       const update = () => {
         raf = 0;
         const r = band.getBoundingClientRect(), vh = window.innerHeight;
         const d = (r.top + r.height / 2) - vh / 2;
         const n = Math.max(-1, Math.min(1, d / ((vh + r.height) / 2)));
-        /* the closest layer moves at most 80 px (less on short bands); the others in proportion */
-        const maxPx = Math.min(80, r.height * 0.1);
-        wraps.forEach(([el, k]) => { el.style.transform = 'translate3d(0,' + (n * maxPx * k / 0.75).toFixed(2) + 'px,0)'; });
+        /* the closest layer moves at most 80 px (less on short bands) and the others in proportion;
+           a layer only grows when the drawing has no spare height to cover its shift (phones) */
+        const maxPx = Math.min(80, r.height * (r.width <= 720 ? 0.06 : 0.1));
+        const drawnH = Math.max(r.height, r.width * 1080 / 1920);
+        moving.forEach(([el, k]) => {
+          const shift = maxPx * k / 0.75;
+          const sc = Math.max(1, (r.height + 2 * shift) / drawnH);
+          el.style.transform = 'translate3d(0,' + (n * shift).toFixed(2) + 'px,0)' + (sc > 1.001 ? ' scale(' + sc.toFixed(3) + ')' : '');
+        });
       };
       onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
       io = new IntersectionObserver(([e]) => {
@@ -308,27 +333,37 @@ function ParallaxBand({ p }) {
         else { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
       });
       io.observe(band);
-    }).catch(() => { if (alive) setState('fallback'); });
+    };
+
+    const load = () => {
+      fetch(p.svg).then((r) => (r.ok ? r.text() : Promise.reject(new Error('svg')))).then((txt) => {
+        if (!alive) return;
+        const moving = build(txt);
+        setState('svg');
+        if (MOTION_OK) start(moving);
+      }).catch(() => { if (alive) setState('fallback'); });
+    };
+    /* lazy: fetch the drawing only when the band is about to come into view */
+    if ('IntersectionObserver' in window) {
+      near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); near = null; load(); } }, { rootMargin: '600px 0px' });
+      near.observe(band);
+    } else load();
+
     return () => {
       alive = false;
+      if (near) near.disconnect();
       if (io) io.disconnect();
       if (onScroll) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
-  const flat = (
-    <picture>
-      <source srcSet={p.fallback.replace(/\.png$/, '.webp')} type="image/webp" />
-      <img className="cp-flat" src={p.fallback} alt={p.label} width="1920" height="1080" decoding="async" />
-    </picture>
-  );
+  const flat = <img className="cp-flat" src={p.fallback} alt={p.label} width="1920" height="1080" decoding="async" loading="lazy" />;
   return (
     <section className={'case-parallax is-' + state} ref={bandRef}>
       <div className="cp-host" ref={hostRef} />
       {state === 'fallback' && flat}
       {state === 'pending' && <noscript>{flat}</noscript>}
-      {p.grain && state === 'svg' && <div className="cp-grain" aria-hidden="true" style={{ backgroundImage: 'url(' + p.grain + ')' }} />}
     </section>
   );
 }

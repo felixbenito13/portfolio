@@ -12,6 +12,7 @@ const CASES = {
     year: '2025',
     title: 'Onboarding maintenance into the Audi service flow',
     subtitle: 'Lifting maintenance scheduling engagement from 4.8% to 11.2% across the North American myAudi app, through user research, AI-assisted prototyping and cross-functional alignment.',
+    parallax: { svg: 'assets/audi-onboarding-parallax.svg', fallback: 'assets/audi-onboarding-parallax.webp', label: 'Illustration of an electric SUV charging at night in front of a city skyline' },
     impact: { to: 'Impact and outcomes', items: [{ value: '$4.2M', label: 'Estimated annual revenue impact' }, { value: '15% → 68%', label: 'Service booking completion' }, { value: '−71%', label: 'Time to book a service' }] },
     cover: '',
     meta: [
@@ -164,6 +165,7 @@ const CASES = {
     year: '2026',
     title: 'Narrative intelligence, block by block',
     subtitle: 'Joining a political intelligence platform as Design Lead: from a fragmented starting point to one design language that runs from the dashboard to the press release.',
+    parallax: { svg: 'assets/pharosgraph-parallax.svg', fallback: 'assets/pharosgraph-parallax.webp', label: 'Illustration of a lighthouse beam crossing the water at night toward Washington, DC' },
     impact: { to: 'Results', items: [{ value: '5 a week', label: 'Qualified leads from the new site' }, { value: '18h → 75min', label: 'To produce content on the system' }, { value: '1 in 5', label: 'Leads converted by go-to-market' }] },
     cover: '',
     meta: [
@@ -434,8 +436,7 @@ const CASES = {
     year: '2024',
     title: 'A B2B buying tool for Coca-Cola bottlers',
     subtitle: 'Redesigning the bottler buying experience across five LATAM countries, design system, branding, and migrating Equipment Maintenance out of a WhatsApp bot into the app.',
-    parallax: { svg: 'assets/coca-cola-parallax.svg', fallback: 'assets/coca-cola-scene-v2.png', grain: 'assets/coca-cola-grain.png',
-                label: 'Illustration of a Latin American corner store with crates of bottles and a delivery truck at sunset' },
+    parallax: { svg: 'assets/coke-ko-boss-parallax.svg', fallback: 'assets/coke-ko-boss-parallax.webp', label: 'Illustration of a Latin American corner store with crates of bottles and a delivery truck at sunset' },
     impact: { to: 'Results', items: [{ value: '+6%', label: 'Conversion lift after launch' }, { value: '65 → 85', label: 'Usability score (SUS), poor to excellent' }, { value: '23', label: 'New features shipped' }] },
     cover: '',
     meta: [
@@ -605,6 +606,7 @@ const CASES = {
     year: '2024',
     title: 'Ladle Slag Model, digitizing metallurgical expertise',
     subtitle: 'Leading the end-to-end design of an industrial SaaS for steel-plant operators across Austria and Brazil, from stakeholder research and business logic to UI, branding, design system and go-to-market.',
+    parallax: { svg: 'assets/ladle-slag-model-parallax.svg', fallback: 'assets/ladle-slag-model-parallax.webp', label: 'Illustration of a steel ladle pouring molten metal inside a steel plant, with a furnace and industrial windows in the background' },
     impact: { to: 'Key contributions & impact', items: [{ value: '17+', label: 'Technical modules designed and shipped' }, { value: '1 system', label: 'Brand and design system built from zero' }, { value: '2 countries', label: 'Plants in Austria and Brazil' }] },
     cover: 'assets/rhi-magnesita-ladle-slag-model-cover.jpg',
     coverBg: '#333333',
@@ -748,6 +750,7 @@ const CASES = {
     year: '2023',
     title: 'A sales-tech ecosystem for Kraft Heinz',
     subtitle: 'Leading the design of the Sales Tech Ecosystem for Kraft Heinz, a key initiative in the company\u2019s digital transformation. Sell-In, Execution and Sell-Out unified into one source of truth, across France and Brazil.',
+    parallax: { svg: 'assets/sales-tech-ecosystem-parallax.svg', fallback: 'assets/sales-tech-ecosystem-parallax.webp', label: 'Illustration of a warehouse aisle lined with shelves of sauce bottles and boxes, with a forklift lifting a pallet' },
     impact: { to: 'Results', items: [{ value: '20h → 2s', label: 'Time to insight, 36,000× faster' }, { value: '9', label: 'Dashboards shipped' }, { value: '2 markets', label: 'Live in France and Brazil' }] },
     cover: '',
     meta: [

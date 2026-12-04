@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0A1626"/><stop offset="0.5" stop-color="#1E3550"/><stop offset="0.8" stop-color="#4A4A55"/><stop offset="1" stop-color="#8A5A3C"/>
+  </linearGradient>
+  <radialGradient id="r-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFB45C" stop-opacity="0.7"/><stop offset="0.4" stop-color="#F28C28" stop-opacity="0.3"/><stop offset="1" stop-color="#F28C28" stop-opacity="0"/></radialGradient>
+  <linearGradient id="r-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset="0.35" stop-color="#FFC15A"/><stop offset="1" stop-color="#F28C28"/></linearGradient>
+  <linearGradient id="r-ladle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B5573"/><stop offset="0.6" stop-color="#2A4462"/><stop offset="0.61" stop-color="#1A2E46"/><stop offset="1" stop-color="#13243A"/></linearGradient>
+  <linearGradient id="r-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16273D"/><stop offset="1" stop-color="#070F1A"/></linearGradient>
+  <linearGradient id="r-smoke" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5A6B80" stop-opacity="0.6"/><stop offset="1" stop-color="#5A6B80" stop-opacity="0"/></linearGradient>
+  <filter id="r-blur"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="r-blur2"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+
+<g id="layer-sky">
+  <rect width="1920" height="1080" fill="#0B1626"/>
+  <!-- back wall -->
+  <rect x="0" y="180" width="1920" height="640" fill="#13243A"/>
+  <!-- roof trusses -->
+  <g fill="none" stroke="#1E3550" stroke-width="8">
+    <path d="M0 180 L1920 180"/><path d="M0 60 L1920 60"/>
+    <path d="M0 180 L120 60 L240 180 L360 60 L480 180 L600 60 L720 180 L840 60 L960 180 L1080 60 L1200 180 L1320 60 L1440 180 L1560 60 L1680 180 L1800 60 L1920 180"/>
+  </g>
+  <!-- skylight strip -->
+  <rect x="0" y="0" width="1920" height="56" fill="#1A2E46"/>
+  <g fill="#3B5573" opacity="0.6"><rect x="40" y="12" width="200" height="32"/><rect x="300" y="12" width="200" height="32"/><rect x="560" y="12" width="200" height="32"/><rect x="820" y="12" width="200" height="32"/><rect x="1080" y="12" width="200" height="32"/><rect x="1340" y="12" width="200" height="32"/><rect x="1600" y="12" width="200" height="32"/></g>
+</g>
+
+<g id="layer-far">
+  <!-- tall industrial windows with warm haze -->
+  <g fill="#2A4462">
+    <rect x="120" y="240" width="160" height="360"/><rect x="420" y="240" width="160" height="360"/><rect x="1020" y="240" width="160" height="360"/><rect x="1320" y="240" width="160" height="360"/><rect x="1620" y="240" width="160" height="360"/>
+  </g>
+  <g stroke="#13243A" stroke-width="6">
+    <path d="M200 240 L200 600 M500 240 L500 600 M1100 240 L1100 600 M1400 240 L1400 600 M1700 240 L1700 600"/>
+    <path d="M120 330 L280 330 M120 420 L280 420 M120 510 L280 510 M420 330 L580 330 M420 420 L580 420 M420 510 L580 510 M1020 330 L1180 330 M1020 420 L1180 420 M1020 510 L1180 510 M1320 330 L1480 330 M1320 420 L1480 420 M1320 510 L1480 510 M1620 330 L1780 330 M1620 420 L1780 420 M1620 510 L1780 510"/>
+  </g>
+  <g fill="#F28C28" opacity="0.18"><rect x="1020" y="240" width="160" height="360"/><rect x="1320" y="240" width="160" height="360"/></g>
+  <!-- wall columns -->
+  <g fill="#0F1E30"><rect x="340" y="180" width="40" height="640"/><rect x="940" y="180" width="40" height="640"/><rect x="1240" y="180" width="40" height="640"/><rect x="1540" y="180" width="40" height="640"/></g>
+</g>
+
+<g id="layer-mid">
+  <!-- haze -->
+  <ellipse cx="1350" cy="640" rx="620" ry="240" fill="url(#r-glow)"/>
+  <g filter="url(#r-blur2)"><ellipse cx="1250" cy="420" rx="260" ry="90" fill="#5A6B80" opacity="0.18"/><ellipse cx="1600" cy="360" rx="220" ry="70" fill="#5A6B80" opacity="0.15"/></g>
+  <!-- furnace -->
+  <g fill="#0F1E30">
+    <path d="M1420 800 L1440 460 L1700 460 L1720 800 Z"/><rect x="1540" y="200" width="60" height="260"/><rect x="1500" y="430" width="140" height="40"/>
+  </g>
+  <path d="M1510 640 Q1570 600 1630 640 L1630 760 L1510 760 Z" fill="url(#r-metal)"/>
+  <rect x="1500" y="630" width="140" height="10" fill="#0F1E30"/>
+  <!-- pipes -->
+  <g fill="none" stroke="#1A2E46" stroke-width="22" stroke-linecap="round"><path d="M1700 520 L1860 520 L1860 240"/><path d="M1420 560 L1260 560 L1260 300"/></g>
+  <!-- control platform -->
+  <g fill="#0F1E30"><rect x="980" y="620" width="280" height="16"/><rect x="990" y="636" width="10" height="164"/><rect x="1240" y="636" width="10" height="164"/></g>
+  <g stroke="#1E3550" stroke-width="4"><path d="M980 590 L1260 590"/><path d="M1000 590 L1000 620 M1060 590 L1060 620 M1120 590 L1120 620 M1180 590 L1180 620 M1240 590 L1240 620"/></g>
+  <g fill="#9CC6F0" opacity="0.5"><rect x="1040" y="560" width="60" height="28"/><rect x="1120" y="560" width="60" height="28"/></g>
+  <!-- left machinery -->
+  <g fill="#0F1E30"><rect x="0" y="600" width="230" height="200"/><rect x="40" y="520" width="40" height="80"/></g>
+  <g fill="#F28C28" opacity="0.5"><rect x="30" y="650" width="60" height="10"/><rect x="120" y="650" width="60" height="10"/></g>
+</g>
+
+<g id="layer-ground">
+  <rect x="0" y="800" width="1920" height="280" fill="url(#r-floor)"/>
+  <path d="M0 800 L1920 800" stroke="#2A4462" stroke-width="2"/>
+  <!-- rails -->
+  <g stroke="#2A4462" stroke-width="4"><path d="M0 880 L1920 860"/><path d="M0 910 L1920 890"/></g>
+  <!-- warm floor glow under pour -->
+  <ellipse cx="760" cy="900" rx="420" ry="70" fill="#F28C28" opacity="0.22" filter="url(#r-blur2)"/>
+</g>
+
+<g id="layer-main">
+  <!-- crane girder -->
+  <rect x="0" y="120" width="1920" height="40" fill="#0F1E30"/>
+  <rect x="0" y="116" width="1920" height="8" fill="#2A4462"/><rect x="0" y="156" width="1920" height="8" fill="#2A4462"/>
+  <g fill="#1E3550"><rect x="100" y="126" width="6" height="28"/><rect x="300" y="126" width="6" height="28"/><rect x="500" y="126" width="6" height="28"/><rect x="700" y="126" width="6" height="28"/><rect x="900" y="126" width="6" height="28"/><rect x="1100" y="126" width="6" height="28"/><rect x="1300" y="126" width="6" height="28"/><rect x="1500" y="126" width="6" height="28"/><rect x="1700" y="126" width="6" height="28"/></g>
+  <!-- trolley + cables -->
+  <rect x="540" y="150" width="160" height="40" fill="#13243A"/>
+  <g stroke="#0F1E30" stroke-width="6"><path d="M580 190 L600 360"/><path d="M660 190 L640 360"/></g>
+  <!-- hook block -->
+  <rect x="580" y="350" width="80" height="44" rx="6" fill="#13243A"/>
+  <path d="M620 394 L620 420 Q620 440 600 440 Q585 440 585 428" fill="none" stroke="#13243A" stroke-width="10"/>
+  <!-- bail -->
+  <path d="M470 560 Q470 420 620 420 Q770 420 770 560" fill="none" stroke="#0F1E30" stroke-width="12"/>
+
+  <!-- ladle (tilted) -->
+  <g transform="rotate(-18 620 620)">
+    <path d="M460 520 L780 520 L750 760 Q740 790 700 790 L540 790 Q500 790 490 760 Z" fill="url(#r-ladle)"/>
+    <rect x="448" y="506" width="344" height="24" rx="6" fill="#3B5573"/>
+    <g fill="#13243A"><rect x="470" y="590" width="300" height="10"/><rect x="480" y="680" width="280" height="10"/></g>
+    <circle cx="470" cy="560" r="14" fill="#0F1E30"/><circle cx="770" cy="560" r="14" fill="#0F1E30"/>
+    <!-- molten surface -->
+    <path d="M460 512 L780 512" stroke="#FFC15A" stroke-width="6"/>
+    <!-- spout -->
+    <path d="M448 506 L410 490 L420 520 Z" fill="#3B5573"/>
+  </g>
+  <!-- glow at lip -->
+  <circle cx="382" cy="562" r="120" fill="url(#r-glow)"/>
+  <!-- molten stream -->
+  <path d="M372 558 Q352 600 368 680 Q386 760 392 840 L418 840 Q412 760 396 680 Q382 610 404 572 Z" fill="url(#r-metal)"/><path d="M421 565 Q392 552 376 556 Q368 566 380 574 Q400 574 420 586 Z" fill="#FFC15A"/><path d="M421 565 L376 556 L372 548 L424 556 Z" fill="#3B5573"/>
+  <path d="M384 568 Q366 610 380 680 Q396 760 404 840" fill="none" stroke="#FFF6DC" stroke-width="5" opacity="0.8"/>
+
+  <!-- receiving vessel -->
+  <ellipse cx="410" cy="860" rx="190" ry="34" fill="#F28C28" opacity="0.35" filter="url(#r-blur)"/>
+  <path d="M250 840 L570 840 L548 960 L272 960 Z" fill="#1A2E46"/>
+  <rect x="240" y="826" width="340" height="22" rx="5" fill="#2A4462"/>
+  <ellipse cx="410" cy="834" rx="150" ry="10" fill="url(#r-metal)"/>
+  <g fill="#13243A"><rect x="262" y="880" width="296" height="8"/><rect x="268" y="920" width="284" height="8"/></g>
+
+  <!-- sparks -->
+  <g fill="#FFD27A">
+    <circle cx="480" cy="800" r="4"/><circle cx="520" cy="770" r="3"/><circle cx="350" cy="790" r="3"/><circle cx="300" cy="760" r="2.5"/><circle cx="560" cy="740" r="2.5"/>
+    <circle cx="450" cy="740" r="2"/><circle cx="370" cy="730" r="2"/><circle cx="600" cy="790" r="2"/><circle cx="260" cy="800" r="2"/><circle cx="500" cy="700" r="2"/>
+  </g>
+  <g stroke="#FFC15A" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+    <path d="M440 820 L486 790"/><path d="M470 810 L540 780"/><path d="M380 820 L330 786"/><path d="M400 816 L362 770"/><path d="M450 826 L520 812"/><path d="M370 826 L300 812"/>
+  </g>
+</g>
+
+<g id="layer-foreground">
+  <g fill="#050B14">
+    <!-- steel columns -->
+    <rect x="0" y="0" width="70" height="1080"/><rect x="1830" y="0" width="90" height="1080"/>
+    
+    <!-- chain hanging right -->
+    <g><rect x="1760" y="154" width="8" height="320"/><rect x="1752" y="470" width="24" height="18" rx="6"/></g>
+    <!-- foreground floor band + bins -->
+    <path d="M0 1010 L1920 990 L1920 1080 L0 1080 Z"/>
+    <rect x="1380" y="900" width="160" height="110"/><rect x="1560" y="930" width="120" height="80"/>
+  </g>
+  <g stroke="#1E3550" stroke-width="3"><path d="M1380 930 L1540 930"/><path d="M1560 955 L1680 955"/></g>
+</g>
+
+<g id="layer-grain">
+  <defs><filter id="rg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0"/></filter>
+  <filter id="re"><feGaussianBlur stdDeviation="60"/></filter></defs>
+  <rect width="1920" height="1080" filter="url(#rg)" opacity="0.32" style="mix-blend-mode:overlay"/>
+  <image href="/cases/assets/illustration-texture.webp" x="0" y="0" width="1920" height="1080" opacity="0.6"/>
+  <rect width="1920" height="1080" fill="none" stroke="#000" stroke-width="140" opacity="0.2" filter="url(#re)"/>
+</g>
+</svg>
