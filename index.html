@@ -59,9 +59,14 @@
     #curtain .cb b { display: block; height: 100%; width: 100%; background: #C9212B; transform: scaleX(0); transform-origin: left center; }
     #curtain.go .cb b { transform: scaleX(1); transition: transform 2400ms linear; }   /* full when the reading pause ends */
     #curtain.full .cb b { transform: scaleX(1); }
+    /* pixel coffee cup under the progress line; its steam rises in front of the line and the text */
+    #curtain .cw { position: relative; }
+    #curtain .cc { position: absolute; left: 50%; bottom: -73px; z-index: 2; width: 80px; height: auto; margin-left: -40px; pointer-events: none; image-rendering: pixelated; opacity: 0; }
+    #curtain.go .cc { opacity: 1; transition: opacity 300ms ease-out; }
     @media (max-width: 600px) {
       #curtain .ct .cl { display: block; }
       #curtain .ct .sp { display: none; }
+      #curtain .cc { width: 67px; margin-left: -33.5px; bottom: -61px; }
     }
   </style>
   <script>
@@ -70,9 +75,9 @@
      so if anything fails the page shows normally. The exit runs as a CSS animation
      (3.2 s at the latest) and is brought forward once the page has loaded and 2.4 s passed. */
   (function () {
-    var show = false;
+    var show = false, rm = false;
     try {
-      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var home = /^\/(index\.html)?$/.test(location.pathname);
       if (home && !rm && !sessionStorage.getItem('fb_curtain_seen')) {
         sessionStorage.setItem('fb_curtain_seen', '1');
@@ -82,6 +87,9 @@
     if (!show) return;
     var root = document.documentElement, MIN = 2400, MAX = 3200, EXIT = 700;   /* typing ~1.3 s, then 1.1 s to read */
     root.classList.add('curtain');
+    /* the coffee cup is needed the moment the curtain appears: fetch it first */
+    var CUP = 'assets/cafe-cup-steam.webp';
+    try { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = CUP; pl.setAttribute('fetchpriority', 'high'); document.head.appendChild(pl); } catch (e) {}
     var el = null, t0 = 0, loaded = false, early = false, gone = false;
     function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
     function done() {
@@ -103,6 +111,8 @@
       el = document.getElementById('curtain');
       if (!el) { done(); return; }
       t0 = now();
+      var cup = el.querySelector('.cc');
+      if (cup) cup.src = rm ? 'assets/cafe-cup-steam-static.png' : CUP;   /* still cup with reduced motion */
       requestAnimationFrame(function () { el.classList.add('go'); });
       el.addEventListener('animationend', done);
       setTimeout(done, MAX + EXIT + 400);   /* safety net */
@@ -115,7 +125,7 @@
 </head>
 <body>
 <!-- Curtain loader: hidden unless the head script adds html.curtain (home, first visit of the session) -->
-<div id="curtain" aria-hidden="true"><div class="cw"><span class="cs"></span><p class="ct"><span class="cl"><i style="--d:0ms">P</i><i style="--d:25ms">u</i><i style="--d:50ms">l</i><i style="--d:75ms">l</i><i style="--d:100ms">i</i><i style="--d:125ms">n</i><i style="--d:150ms">g</i><i style="--d:175ms">&nbsp;</i><i style="--d:200ms">t</i><i style="--d:225ms">h</i><i style="--d:250ms">e</i><i style="--d:275ms">&nbsp;</i><i style="--d:300ms">e</i><i style="--d:325ms">s</i><i style="--d:350ms">p</i><i style="--d:375ms">r</i><i style="--d:400ms">e</i><i style="--d:425ms">s</i><i style="--d:450ms">s</i><i style="--d:475ms">o</i><i style="--d:500ms">.</i><i class="sp" style="--d:775ms">&nbsp;</i></span><span class="cl"><i style="--d:800ms">L</i><i style="--d:825ms">o</i><i style="--d:850ms">a</i><i style="--d:875ms">d</i><i style="--d:900ms">i</i><i style="--d:925ms">n</i><i style="--d:950ms">g</i><i style="--d:975ms">&nbsp;</i><i style="--d:1000ms">t</i><i style="--d:1025ms">h</i><i style="--d:1050ms">e</i><i style="--d:1075ms">&nbsp;</i><i style="--d:1100ms">p</i><i style="--d:1125ms">i</i><i style="--d:1150ms">x</i><i style="--d:1175ms">e</i><i style="--d:1200ms">l</i><i style="--d:1225ms">s</i><i style="--d:1250ms">.</i></span></p><span class="cb"><b></b></span></div></div>
+<div id="curtain" aria-hidden="true"><div class="cw"><span class="cs"></span><p class="ct"><span class="cl"><i style="--d:0ms">P</i><i style="--d:25ms">u</i><i style="--d:50ms">l</i><i style="--d:75ms">l</i><i style="--d:100ms">i</i><i style="--d:125ms">n</i><i style="--d:150ms">g</i><i style="--d:175ms">&nbsp;</i><i style="--d:200ms">t</i><i style="--d:225ms">h</i><i style="--d:250ms">e</i><i style="--d:275ms">&nbsp;</i><i style="--d:300ms">e</i><i style="--d:325ms">s</i><i style="--d:350ms">p</i><i style="--d:375ms">r</i><i style="--d:400ms">e</i><i style="--d:425ms">s</i><i style="--d:450ms">s</i><i style="--d:475ms">o</i><i style="--d:500ms">.</i><i class="sp" style="--d:775ms">&nbsp;</i></span><span class="cl"><i style="--d:800ms">L</i><i style="--d:825ms">o</i><i style="--d:850ms">a</i><i style="--d:875ms">d</i><i style="--d:900ms">i</i><i style="--d:925ms">n</i><i style="--d:950ms">g</i><i style="--d:975ms">&nbsp;</i><i style="--d:1000ms">t</i><i style="--d:1025ms">h</i><i style="--d:1050ms">e</i><i style="--d:1075ms">&nbsp;</i><i style="--d:1100ms">p</i><i style="--d:1125ms">i</i><i style="--d:1150ms">x</i><i style="--d:1175ms">e</i><i style="--d:1200ms">l</i><i style="--d:1225ms">s</i><i style="--d:1250ms">.</i></span></p><span class="cb"><b></b></span><img class="cc" alt="" aria-hidden="true" width="80" height="123" decoding="async" fetchpriority="high"></div></div>
 <script>window.__curtainStart && window.__curtainStart();</script>
 
 <a class="skip-link" href="#main">Skip to content</a>
