@@ -94,9 +94,10 @@
         tabs[i].click();
       }
     }
-    /* clicking a step scrolls to that step's place in the pinned run */
+    /* clicking a step scrolls to that step's place in the pinned run; unpinned, it fades the new step in */
     tabs.forEach(function (b, i) {
       b.addEventListener('click', function (ev) {
+        if (!enabled && ev.isTrusted && content) { content.classList.add('swap-c'); requestAnimationFrame(function () { requestAnimationFrame(function () { content.classList.remove('swap-c'); }); }); }
         if (!enabled || !ev.isTrusted) return;
         var run = pin.offsetHeight - window.innerHeight;
         var y = pin.getBoundingClientRect().top + window.pageYOffset + run * ((i + 0.5) / tabs.length);

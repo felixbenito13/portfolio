@@ -34,11 +34,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="motion.css?v=11" />
+<link rel="stylesheet" href="motion.css?v=12" />
 <link rel="stylesheet" href="a11y.css?v=2" />
 <script>try{window.__videosPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},6000)}}catch(e){}</script>
 <script src="./support.js" defer></script>
-<script src="motion.js?v=4" defer></script>
+<script src="motion.js?v=5" defer></script>
 <script src="a11y.js?v=3" defer></script>
 <script src="portrait.js?v=4" defer></script>
 <script src="latest-note.js?v=2" defer></script>
@@ -48,7 +48,7 @@
     #curtain { display: none; }
     html.curtain, html.curtain body { overflow: hidden; }
     html.curtain #curtain { position: fixed; inset: 0; z-index: 10000; background: #0A0A0A; display: flex; align-items: center; justify-content: center; padding: 0 24px; pointer-events: none;
-      animation: curtainUp 700ms cubic-bezier(0.77, 0, 0.18, 1) 3200ms both; will-change: transform; }
+      animation: curtainUp 900ms cubic-bezier(0.77, 0, 0.18, 1) 5200ms both; will-change: transform; }
     @keyframes curtainUp { from { transform: translateY(0); } to { transform: translateY(-100%); } }
     #curtain .cw { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     #curtain .cs { width: 31px; height: 28px; background: url("data:image/png;base64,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") center / contain no-repeat; }
@@ -57,23 +57,36 @@
     #curtain.go .ct i { opacity: 1; transition: opacity 1ms linear var(--d); }
     #curtain .cb { display: block; width: 120px; height: 1px; background: rgba(201, 33, 43, .22); overflow: hidden; }
     #curtain .cb b { display: block; height: 100%; width: 100%; background: #C9212B; transform: scaleX(0); transform-origin: left center; }
-    #curtain.go .cb b { transform: scaleX(1); transition: transform 2400ms linear; }   /* full when the reading pause ends */
+    #curtain.go .cb b { transform: scaleX(1); transition: transform 3800ms linear 500ms; }   /* fills from 0.5 s to 4.3 s */
     #curtain.full .cb b { transform: scaleX(1); }
     /* pixel coffee cup under the progress line; its steam rises in front of the line and the text */
     #curtain .cw { position: relative; }
     #curtain .cc { position: absolute; left: 50%; bottom: -73px; z-index: 2; width: 80px; height: auto; margin-left: -40px; pointer-events: none; image-rendering: pixelated; opacity: 0; }
-    #curtain.go .cc { opacity: 1; transition: opacity 300ms ease-out; }
+    #curtain.go .cc { opacity: 1; transition: opacity 500ms ease-out; }   /* the cup comes first, as the curtain opens */
     @media (max-width: 600px) {
       #curtain .ct .cl { display: block; }
       #curtain .ct .sp { display: none; }
       #curtain .cc { width: 67px; margin-left: -33.5px; bottom: -61px; }
     }
+    .ps-stack { display: grid; }
+    .ps-stack > * { grid-area: 1 / 1; min-width: 0; }
+    /* ── How I work: case image above the red proof card ── */
+    .ps-frame { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #161616; }
+    .ps-shot { position: absolute; inset: 0; display: block; cursor: pointer; }
+    .ps-shot picture, .ps-shot img { display: block; width: 100%; height: 100%; }
+    .ps-shot img { object-fit: cover; object-position: top center; transition: filter 200ms ease; }
+    .ps-shot.ps-fit { background: #FFFFFF; }
+    .ps-shot.ps-fit img { object-fit: contain; object-position: center; }
+    .ps-shot:hover img, .ps-shot:focus-visible img { filter: brightness(1.08); }
+    .ps-shot:focus-visible { outline: 2px solid #F2F0EC; outline-offset: -4px; border-radius: 24px; }
+    .ps-badge { position: absolute; left: 14px; bottom: 14px; padding: 6px 11px; border-radius: 999px; background: rgba(10,10,10,0.82); color: #F2F0EC; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
+    @media (prefers-reduced-motion: no-preference) { .ps-shot { transition: opacity 250ms ease, visibility 0s linear 250ms; } .ps-shot[aria-hidden="false"] { transition: opacity 250ms ease, visibility 0s; } }
   </style>
   <script>
   /* Curtain loader: home only, first visit of the session, never with reduced motion.
      The markup sits at the top of <body> and stays hidden unless this adds html.curtain,
      so if anything fails the page shows normally. The exit runs as a CSS animation
-     (3.2 s at the latest) and is brought forward once the page has loaded and 2.4 s passed. */
+     (from 5.2 s at the latest, 900 ms long) and is brought forward once the page has loaded and 4.5 s passed. */
   (function () {
     var show = false, rm = false;
     try {
@@ -85,7 +98,7 @@
       }
     } catch (e) { show = false; }
     if (!show) return;
-    var root = document.documentElement, MIN = 2400, MAX = 3200, EXIT = 700;   /* typing ~1.3 s, then 1.1 s to read */
+    var root = document.documentElement, MIN = 4500, MAX = 5200, EXIT = 900;   /* cup 0.5 s, typing 0.5 to ~2 s, line full at 4.3 s, exit from 4.5 s */
     root.classList.add('curtain');
     /* the coffee cup is needed the moment the curtain appears: fetch it first */
     var CUP = 'assets/cafe-cup-steam.webp';
@@ -119,13 +132,13 @@
       maybe();
     };
     window.addEventListener('load', function () { loaded = true; if (el) maybe(); });
-    setTimeout(done, 4800);
+    setTimeout(done, 7200);   /* safety net in case nothing else ends the curtain */
   })();
   </script>
 </head>
 <body>
 <!-- Curtain loader: hidden unless the head script adds html.curtain (home, first visit of the session) -->
-<div id="curtain" aria-hidden="true"><div class="cw"><span class="cs"></span><p class="ct"><span class="cl"><i style="--d:0ms">P</i><i style="--d:25ms">u</i><i style="--d:50ms">l</i><i style="--d:75ms">l</i><i style="--d:100ms">i</i><i style="--d:125ms">n</i><i style="--d:150ms">g</i><i style="--d:175ms">&nbsp;</i><i style="--d:200ms">t</i><i style="--d:225ms">h</i><i style="--d:250ms">e</i><i style="--d:275ms">&nbsp;</i><i style="--d:300ms">e</i><i style="--d:325ms">s</i><i style="--d:350ms">p</i><i style="--d:375ms">r</i><i style="--d:400ms">e</i><i style="--d:425ms">s</i><i style="--d:450ms">s</i><i style="--d:475ms">o</i><i style="--d:500ms">.</i><i class="sp" style="--d:775ms">&nbsp;</i></span><span class="cl"><i style="--d:800ms">L</i><i style="--d:825ms">o</i><i style="--d:850ms">a</i><i style="--d:875ms">d</i><i style="--d:900ms">i</i><i style="--d:925ms">n</i><i style="--d:950ms">g</i><i style="--d:975ms">&nbsp;</i><i style="--d:1000ms">t</i><i style="--d:1025ms">h</i><i style="--d:1050ms">e</i><i style="--d:1075ms">&nbsp;</i><i style="--d:1100ms">p</i><i style="--d:1125ms">i</i><i style="--d:1150ms">x</i><i style="--d:1175ms">e</i><i style="--d:1200ms">l</i><i style="--d:1225ms">s</i><i style="--d:1250ms">.</i></span></p><span class="cb"><b></b></span><img class="cc" alt="" aria-hidden="true" width="80" height="123" decoding="async" fetchpriority="high"></div></div>
+<div id="curtain" aria-hidden="true"><div class="cw"><span class="cs"></span><p class="ct"><span class="cl"><i style="--d:500ms">P</i><i style="--d:536ms">u</i><i style="--d:572ms">l</i><i style="--d:608ms">l</i><i style="--d:644ms">i</i><i style="--d:680ms">n</i><i style="--d:716ms">g</i><i style="--d:752ms">&nbsp;</i><i style="--d:788ms">t</i><i style="--d:824ms">h</i><i style="--d:860ms">e</i><i style="--d:896ms">&nbsp;</i><i style="--d:932ms">e</i><i style="--d:968ms">s</i><i style="--d:1004ms">p</i><i style="--d:1040ms">r</i><i style="--d:1076ms">e</i><i style="--d:1112ms">s</i><i style="--d:1148ms">s</i><i style="--d:1184ms">o</i><i style="--d:1220ms">.</i><i class="sp" style="--d:1256ms">&nbsp;</i></span><span class="cl"><i style="--d:1292ms">L</i><i style="--d:1328ms">o</i><i style="--d:1364ms">a</i><i style="--d:1400ms">d</i><i style="--d:1436ms">i</i><i style="--d:1472ms">n</i><i style="--d:1508ms">g</i><i style="--d:1544ms">&nbsp;</i><i style="--d:1580ms">t</i><i style="--d:1616ms">h</i><i style="--d:1652ms">e</i><i style="--d:1688ms">&nbsp;</i><i style="--d:1724ms">p</i><i style="--d:1760ms">i</i><i style="--d:1796ms">x</i><i style="--d:1832ms">e</i><i style="--d:1868ms">l</i><i style="--d:1904ms">s</i><i style="--d:1940ms">.</i></span></p><span class="cb"><b></b></span><img class="cc" alt="" aria-hidden="true" width="80" height="123" decoding="async" fetchpriority="high"></div></div>
 <script>window.__curtainStart && window.__curtainStart();</script>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -524,12 +537,28 @@
         </div>
       </div>
       <div data-r="process-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; min-height: 320px">
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <h3 style="font-size: clamp(24px, 2.4vw, 34px); line-height: 1.16; letter-spacing: -0.018em; font-weight: 600; color: #F2F0EC">{{ active.title }}</h3>
-          <p style="color: rgba(242,240,236,0.72); font-size: 15.5px; line-height: 1.6; max-width: 52ch">{{ active.body }}</p>
+        <div class="ps-stack">
+          <sc-for list="{{ leadership }}" as="l" hint-placeholder-count="4">
+            <div aria-hidden="{{ l.hidden }}" style="display: flex; flex-direction: column; gap: 18px; visibility: {{ l.vis }}">
+              <h3 style="font-size: clamp(24px, 2.4vw, 34px); line-height: 1.16; letter-spacing: -0.018em; font-weight: 600; color: #F2F0EC">{{ l.title }}</h3>
+              <p style="color: rgba(242,240,236,0.72); font-size: 15.5px; line-height: 1.6; max-width: 52ch">{{ l.body }}</p>
+            </div>
+          </sc-for>
         </div>
-        <div style="padding: 30px 32px; background: #8B1A1F; color: #F2F0EC; border-radius: 24px">
-          <p style="color: rgba(242,240,236,0.9); font-size: 15px; line-height: 1.55">{{ active.highlight }}</p>
+        <div data-r="process-side" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <div class="ps-frame">
+            <a class="ps-shot" href="/cases/coke-ko-boss.html" data-track="process_case_click" data-track-location="how_i_work_01" style="opacity: {{ ps.o0 }}; visibility: {{ ps.v0 }}" aria-hidden="{{ ps.h0 }}" tabindex="{{ ps.t0 }}"><img src="cases/assets/coca-cola-ko-boss-stakeholder-map.jpg" alt="Coca-Cola KO Boss stakeholder map across five countries" width="1024" height="649" loading="lazy" decoding="async" /><span class="ps-badge">See the Coca-Cola KO Boss case&nbsp;&rarr;</span></a>
+            <a class="ps-shot" href="/cases/audi-onboarding.html" data-track="process_case_click" data-track-location="how_i_work_02" style="opacity: {{ ps.o1 }}; visibility: {{ ps.v1 }}" aria-hidden="{{ ps.h1 }}" tabindex="{{ ps.t1 }}"><img src="cases/assets/audi-onboarding-paper-sketches.jpg" alt="Paper sketches of the myAudi maintenance flow" width="1024" height="701" loading="lazy" decoding="async" /><span class="ps-badge">See the Audi myAudi case&nbsp;&rarr;</span></a>
+            <a class="ps-shot" href="/cases/pharosgraph.html" data-track="process_case_click" data-track-location="how_i_work_03" style="opacity: {{ ps.o2 }}; visibility: {{ ps.v2 }}" aria-hidden="{{ ps.h2 }}" tabindex="{{ ps.t2 }}"><picture><source type="image/webp" srcset="cases/assets/pharosgraph-ds-tokens-in-code.webp" /><img src="cases/assets/pharosgraph-ds-tokens-in-code.png" alt="PharosGraph primitives in Figma next to the generated design-tokens.css" width="1158" height="556" loading="lazy" decoding="async" /></picture><span class="ps-badge">See the PharosGraph case&nbsp;&rarr;</span></a>
+            <a class="ps-shot ps-fit" href="/cases/sales-tech-ecosystem.html" data-track="process_case_click" data-track-location="how_i_work_04" style="opacity: {{ ps.o3 }}; visibility: {{ ps.v3 }}" aria-hidden="{{ ps.h3 }}" tabindex="{{ ps.t3 }}"><img src="cases/assets/kraft-heinz-new-unified-dashboard.jpg" alt="Kraft Heinz Sales Tech unified daily sales dashboard" width="768" height="446" loading="lazy" decoding="async" /><span class="ps-badge">See the Kraft Heinz case&nbsp;&rarr;</span></a>
+          </div>
+          <div data-r="process-hl" style="padding: 30px 32px; background: #8B1A1F; color: #F2F0EC; border-radius: 24px">
+            <div class="ps-stack">
+              <sc-for list="{{ leadership }}" as="l" hint-placeholder-count="4">
+                <p aria-hidden="{{ l.hidden }}" style="color: rgba(242,240,236,0.9); font-size: 15px; line-height: 1.55; visibility: {{ l.vis }}">{{ l.highlight }}</p>
+              </sc-for>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -929,7 +958,7 @@ class Component extends DCLogic {
       { n: '01', tag: 'Align', title: 'Alignment before the file opens.', body: 'Stakeholder reviews, roadmaps and OKRs tied to what the business already measures. I lead people the same way: weekly one on ones, honest feedback and growth plans built around what someone ships.', highlight: 'Twenty six stakeholders, five countries, one design. At Coca-Cola, plant visits and reviews made agreement a formality by the time screens shipped. Along the way, ten designers mentored across the world.' },
       { n: '02', tag: 'Discover', title: 'Paper to hi-fi, fast.', body: 'Surveys, interviews, personas and business rules first, then prototypes and usability tests. AI speeds up the research without replacing the judgment behind it.', highlight: 'AI drafts the map, I choose the route. On Audi\u2019s onboarding flow, AI clustered patterns from dozens of interviews in hours, usability testing surfaced the gaps, and I sketched the prototype by hand before refining it.' },
       { n: '03', tag: 'Build', title: 'One system, from Figma to code.', body: 'Components, tokens and governance that keep teams aligned after the people who built them move on, handed off as code and followed through QA until production matches the decision.', highlight: 'Design systems for Coca-Cola, RHI Magnesita, Kraft Heinz and PharosGraph. At PharosGraph the system lived as semantic tokens and markdown that Claude Code built from directly, cutting content production from 18 hours to 75 minutes.' },
-      { n: '04', tag: 'Measure', title: 'Launch is where the data starts.', body: 'Product, brand and go to market under one voice, with analytics closing the loop on what to fix next.', highlight: 'At Audi, maintenance scheduling engagement went from 4.8% to 11.2%. At PharosGraph, one in five leads converted, and an analytics audit caught a tracking gap that was hiding retention data.' },
+      { n: '04', tag: 'Measure', title: 'Launch is where the data starts.', body: 'Product, brand and go to market under one voice, with analytics closing the loop on what to fix next.', highlight: 'At Kraft Heinz, sales reporting that ate 20 hours a month now loads in 2 seconds, in one dashboard suite. At PharosGraph, one in five leads converted, and an analytics audit caught a tracking gap that was hiding retention data.' },
     ];
 
     const step = Math.min(this.state.step, leadershipRaw.length - 1);
@@ -941,8 +970,13 @@ class Component extends DCLogic {
       activeBg: i === step ? 'rgba(255,255,255,0.05)' : 'transparent',
       activeColor: i === step ? '#F2F0EC' : 'rgba(242,240,236,0.6)',
       activeNum: i === step ? '#E5484D' : 'rgba(242,240,236,0.62)',
+      vis: i === step ? 'visible' : 'hidden',   /* all steps stay in the layout so the section keeps the height of the longest */
+      hidden: i === step ? 'false' : 'true',
     }));
     const active = leadership[step];
+    /* How I work images: all four stay stacked (so switching never flickers); only the current one shows */
+    const ps = {};
+    leadershipRaw.forEach((l, i) => { const on = i === step; ps['o' + i] = on ? '1' : '0'; ps['v' + i] = on ? 'visible' : 'hidden'; ps['h' + i] = on ? 'false' : 'true'; ps['t' + i] = on ? '0' : '-1'; });
 
     const cv = [
       { year: '2026', role: 'UX/UI Design Consultant', org: 'Radix, for a US healthcare company', place: 'US' },
@@ -974,7 +1008,7 @@ class Component extends DCLogic {
       return { ...it, href: it.href || ('#' + it.id), color: on ? '#8B1A1F' : '#6B6A66', weight: on ? 600 : 400, bar: on ? '#8B1A1F' : 'transparent' };
     });
 
-    return { projects, leadership, active, navItems, cv,
+    return { projects, leadership, active, ps, navItems, cv,
       menuOpenAttr: this.state.menuOpen ? 'true' : 'false',
       toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, testimonials, videoRef: this.videoRef, imgRef: this.imgRef, year: new Date().getFullYear() };
   }
