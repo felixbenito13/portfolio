@@ -34,7 +34,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="motion.css?v=12" />
+<link rel="stylesheet" href="motion.css?v=13" />
 <link rel="stylesheet" href="a11y.css?v=2" />
 <script>try{window.__videosPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},6000)}}catch(e){}</script>
 <script src="./support.js" defer></script>
@@ -68,19 +68,59 @@
       #curtain .ct .sp { display: none; }
       #curtain .cc { width: 67px; margin-left: -33.5px; bottom: -61px; }
     }
-    .ps-stack { display: grid; }
-    .ps-stack > * { grid-area: 1 / 1; min-width: 0; }
-    /* ── How I work: case image above the red proof card ── */
-    .ps-frame { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #161616; }
-    .ps-shot { position: absolute; inset: 0; display: block; cursor: pointer; }
-    .ps-shot picture, .ps-shot img { display: block; width: 100%; height: 100%; }
-    .ps-shot img { object-fit: cover; object-position: top center; transition: filter 200ms ease; }
-    .ps-shot.ps-fit { background: #FFFFFF; }
-    .ps-shot.ps-fit img { object-fit: contain; object-position: center; }
-    .ps-shot:hover img, .ps-shot:focus-visible img { filter: brightness(1.08); }
-    .ps-shot:focus-visible { outline: 2px solid #F2F0EC; outline-offset: -4px; border-radius: 24px; }
-    .ps-badge { position: absolute; left: 14px; bottom: 14px; padding: 6px 11px; border-radius: 999px; background: rgba(10,10,10,0.82); color: #F2F0EC; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
-    @media (prefers-reduced-motion: no-preference) { .ps-shot { transition: opacity 250ms ease, visibility 0s linear 250ms; } .ps-shot[aria-hidden="false"] { transition: opacity 250ms ease, visibility 0s; } }
+    /* ── How I work: steps as an accordion on the left, one proof card on the right ── */
+    .pw-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+    .pw-left { min-width: 0; }
+    .pw-steps { margin-top: 44px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .pw-step { border-bottom: 1px solid rgba(255,255,255,0.12); border-left: 2px solid transparent; transition: background-color 250ms ease, border-color 250ms ease; }
+    .pw-step[data-open="true"] { background: rgba(255,255,255,0.04); border-left-color: #C9212B; }
+    .pw-h { margin: 0; font: inherit; }
+    .pw-head { appearance: none; -webkit-appearance: none; display: flex; align-items: center; gap: 14px; width: 100%; padding: 20px 18px; border: 0; background: transparent; color: rgba(242,240,236,0.6); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; cursor: pointer; }
+    .pw-step[data-open="true"] .pw-head { color: #F2F0EC; }
+    .pw-head:hover { color: #F2F0EC; }
+    .pw-head:focus-visible { outline: 2px solid #F2F0EC; outline-offset: -2px; }
+    .pw-n { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: rgba(242,240,236,0.62); }
+    .pw-step[data-open="true"] .pw-n { color: #E5484D; }
+    .pw-sign { margin-left: auto; font-size: 15px; line-height: 1; color: rgba(242,240,236,0.6); }
+    .pw-panel { display: grid; transition: grid-template-rows 250ms ease, visibility 0s linear 250ms; }
+    .pw-step[data-open="true"] .pw-panel { transition: grid-template-rows 250ms ease, visibility 0s; }
+    .pw-inner { overflow: hidden; min-height: 0; padding: 0 18px; }
+    .pw-title { margin: 0; padding-top: 2px; font-family: 'Bricolage Grotesque', 'Inter Tight', system-ui, sans-serif; font-size: 28px; line-height: 1.16; letter-spacing: -0.018em; font-weight: 600; color: #F2F0EC; }
+    .pw-body { margin: 14px 0 0; padding-bottom: 26px; font-size: 15.5px; line-height: 1.6; color: rgba(242,240,236,0.72); max-width: 56ch; }
+    .pw-card { display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; color: #F2F0EC; text-decoration: none; cursor: pointer; }
+    .pw-card:focus-visible { outline: 2px solid #F2F0EC; outline-offset: 3px; }
+    .pw-media { position: relative; aspect-ratio: 16 / 10; background: #161616; }
+    .pw-shot { position: absolute; inset: 0; }
+    .pw-shot picture, .pw-shot img { display: block; width: 100%; height: 100%; }
+    .pw-shot img { transition: filter 200ms ease; }
+    .pw-fit { background: #FFFFFF; }
+    .pw-fit img { object-fit: contain; object-position: center; }
+    .pw-cover img { object-fit: cover; object-position: center; }
+    .pw-pos-left img { object-position: left center; }
+    .pw-card:hover .pw-shot img { filter: brightness(1.06); }
+    .pw-count { position: absolute; top: 14px; right: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(10,10,10,0.8); color: #F2F0EC; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.06em; line-height: 1.2; white-space: nowrap; }
+    .pw-proof { display: flex; align-items: flex-end; gap: 24px; padding: 26px 30px; background: #8B1A1F; }
+    .pw-proof-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .pw-label { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242,240,236,0.7); }
+    .pw-stack { display: grid; }
+    .pw-stack > * { grid-area: 1 / 1; min-width: 0; }
+    .pw-quote { margin: 0; font-size: 16px; line-height: 1.55; color: #F2F0EC; }
+    .pw-btn { flex: none; display: inline-flex; align-items: center; padding: 11px 16px; border: 1px solid rgba(242,240,236,0.55); border-radius: 999px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease; }
+    .pw-card:hover .pw-btn { background: #F2F0EC; color: #8B1A1F; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pw-shot, .pw-quote { transition: opacity 250ms ease, visibility 0s linear 250ms; }
+      .pw-shot[aria-hidden="false"], .pw-quote[aria-hidden="false"] { transition: opacity 250ms ease, visibility 0s; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pw-panel, .pw-step, .pw-step[data-open="true"] .pw-panel { transition: none; } }
+    @media (min-width: 1081px) { .pw-card { margin-top: 30px; } }   /* top of the card meets the top of the title, under the label */
+    @media (max-width: 1080px) {
+      .pw-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .pw-head { padding: 16px 14px; }
+      .pw-inner { padding: 0 14px; }
+      .pw-proof { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px 22px; }
+    }
   </style>
   <script>
   /* Curtain loader: home only, first visit of the session, never with reduced motion.
@@ -219,8 +259,6 @@
       [data-r="three"] { grid-template-columns: 1fr !important; gap: 32px !important; }
       [data-r="edu3"] { grid-template-columns: 1fr !important; }
       [data-r="footer"] { grid-template-columns: 1fr !important; }
-      [data-r="process"] { grid-template-columns: 1fr !important; }
-      [data-r="process-content"] { grid-template-columns: 1fr !important; }
       [data-r="cv-row"] { grid-template-columns: 1fr !important; gap: 4px !important; }
       [data-r="cv-row"] span:last-child { text-align: left !important; }
       [data-r="case"] { grid-template-columns: 1fr !important; gap: 28px !important; }
@@ -236,11 +274,6 @@
     }
 
     @media (max-width: 1080px) {
-      [data-r="process"] { grid-template-columns: minmax(0, 1fr) !important; }
-      [data-r="process"] > * { min-width: 0; }
-      [data-r="process-content"] { min-height: 0 !important; }
-      [data-r="process-tabs"] { flex-direction: column !important; }
-      [data-r="process-tabs"] button { width: 100% !important; padding: 14px 16px !important; }
     }
 
     @media (min-width: 800px) and (max-width: 1024px) {
@@ -290,7 +323,6 @@
       [data-r="hero-cta"] a { width: 100%; }
       [data-r="cv-row"] { grid-template-columns: 1fr !important; gap: 4px !important; }
       [data-r="cv-row"] span:last-child { text-align: left !important; }
-      [data-r="process-content"] { grid-template-columns: 1fr !important; }
       [data-r="case-meta"] { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
     }
 
@@ -516,52 +548,46 @@
 
 <section id="practice" data-screen-label="How I work" data-r="section" style="padding: 96px 0; background: #0A0A0A; color: #F2F0EC; border-bottom: 1px solid rgba(255,255,255,0.10)">
   <div data-r="shell" style="max-width: 1440px; margin: 0 auto; padding: 0 28px">
-    <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 48px">
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A87; display: inline-flex; align-items: center; gap: 10px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8B1A1F; display: inline-block"></span>How I work</span>
-        <h2 data-r="h2" class="mh" style="font-size: clamp(48px, 6.6vw, 96px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; color: #F2F0EC"><span class="mw"><span>My</span></span> <span class="mw"><span>process,</span></span><br /><span class="mw"><span>end</span></span> <span class="mw"><span>to</span></span> <span class="mw"><span>end.</span></span></h2>
-      </div>
-      <p style="color: rgba(242,240,236,0.72); font-size: 17px; max-width: 42ch; line-height: 1.5">From the first survey to the shipped code and the numbers after launch, one design voice across the whole thing.</p>
-    </div>
-    <div data-r="process-pin">
-    <div data-r="process" style="display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 40px; align-items: start">
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242,240,236,0.5)">04 steps &middot; click to explore</span>
-        <div data-r="process-tabs" style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.12)">
-          <sc-for list="{{ leadership }}" as="l" hint-placeholder-count="4">
-            <button type="button" onClick="{{ l.onSelect }}" style="appearance: none; -webkit-appearance: none; cursor: pointer; text-align: left; font: inherit; display: flex; align-items: center; gap: 14px; width: 100%; padding: 20px 18px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.12); border-left: 2px solid {{ l.activeBar }}; background: {{ l.activeBg }}; color: {{ l.activeColor }}; transition: background 160ms ease, color 160ms ease" style-hover="background: rgba(255,255,255,0.06); color: #F2F0EC">
-              <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: {{ l.activeNum }}">{{ l.n }}</span>
-              <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase">{{ l.tag }}</span>
-            </button>
-          </sc-for>
+    <div class="pw-grid">
+      <div class="pw-left">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A87; display: inline-flex; align-items: center; gap: 10px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8B1A1F; display: inline-block"></span>How I work</span>
+            <h2 data-r="h2" class="mh" style="font-size: clamp(48px, 5.8vw, 84px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; color: #F2F0EC"><span class="mw"><span>My</span></span> <span class="mw"><span>process,</span></span><br /><span class="mw"><span>end</span></span> <span class="mw"><span>to</span></span> <span class="mw"><span>end.</span></span></h2>
+          </div>
+          <p style="color: rgba(242,240,236,0.72); font-size: 17px; max-width: 42ch; line-height: 1.5">From the first survey to the shipped code and the numbers after launch, one design voice across the whole thing.</p>
         </div>
-      </div>
-      <div data-r="process-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; min-height: 320px">
-        <div class="ps-stack">
+        <div class="pw-steps">
           <sc-for list="{{ leadership }}" as="l" hint-placeholder-count="4">
-            <div aria-hidden="{{ l.hidden }}" style="display: flex; flex-direction: column; gap: 18px; visibility: {{ l.vis }}">
-              <h3 style="font-size: clamp(24px, 2.4vw, 34px); line-height: 1.16; letter-spacing: -0.018em; font-weight: 600; color: #F2F0EC">{{ l.title }}</h3>
-              <p style="color: rgba(242,240,236,0.72); font-size: 15.5px; line-height: 1.6; max-width: 52ch">{{ l.body }}</p>
+            <div class="pw-step" data-open="{{ l.openAttr }}">
+              <h3 class="pw-h"><button type="button" class="pw-head" id="{{ l.headId }}" aria-expanded="{{ l.expanded }}" aria-controls="{{ l.panelId }}" onClick="{{ l.onSelect }}"><span class="pw-n">{{ l.n }}</span><span class="pw-tag">{{ l.tag }}</span><span class="pw-sign" aria-hidden="true">{{ l.sign }}</span></button></h3>
+              <div class="pw-panel" id="{{ l.panelId }}" role="region" aria-labelledby="{{ l.headId }}" style="grid-template-rows: {{ l.rows }}; visibility: {{ l.vis }}">
+                <div class="pw-inner"><p class="pw-title">{{ l.title }}</p><p class="pw-body">{{ l.body }}</p></div>
+              </div>
             </div>
           </sc-for>
         </div>
-        <div data-r="process-side" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
-          <div class="ps-frame">
-            <a class="ps-shot ps-fit" href="/cases/coke-ko-boss.html" data-track="process_case_click" data-track-location="how_i_work_01" style="opacity: {{ ps.o0 }}; visibility: {{ ps.v0 }}" aria-hidden="{{ ps.h0 }}" tabindex="{{ ps.t0 }}"><img src="cases/assets/coca-cola-ko-boss-old-version-audit-desktop-1000.jpg" alt="Annotated audit of the old Coca-Cola KO Boss desktop page, shared with stakeholders before the redesign" width="1000" height="588" loading="lazy" decoding="async" /><span class="ps-badge">See the Coca-Cola KO Boss case&nbsp;&rarr;</span></a>
-            <a class="ps-shot" href="/cases/audi-onboarding.html" data-track="process_case_click" data-track-location="how_i_work_02" style="opacity: {{ ps.o1 }}; visibility: {{ ps.v1 }}" aria-hidden="{{ ps.h1 }}" tabindex="{{ ps.t1 }}"><img src="cases/assets/audi-onboarding-paper-sketches.jpg" alt="Paper sketches of the myAudi maintenance flow" width="1024" height="701" loading="lazy" decoding="async" /><span class="ps-badge">See the Audi myAudi case&nbsp;&rarr;</span></a>
-            <a class="ps-shot" href="/cases/pharosgraph.html" data-track="process_case_click" data-track-location="how_i_work_03" style="opacity: {{ ps.o2 }}; visibility: {{ ps.v2 }}" aria-hidden="{{ ps.h2 }}" tabindex="{{ ps.t2 }}"><picture><source type="image/webp" srcset="cases/assets/pharosgraph-ds-tokens-in-code.webp" /><img src="cases/assets/pharosgraph-ds-tokens-in-code.png" alt="PharosGraph primitives in Figma next to the generated design-tokens.css" width="1158" height="556" loading="lazy" decoding="async" /></picture><span class="ps-badge">See the PharosGraph case&nbsp;&rarr;</span></a>
-            <a class="ps-shot ps-fit" href="/cases/sales-tech-ecosystem.html" data-track="process_case_click" data-track-location="how_i_work_04" style="opacity: {{ ps.o3 }}; visibility: {{ ps.v3 }}" aria-hidden="{{ ps.h3 }}" tabindex="{{ ps.t3 }}"><img src="cases/assets/kraft-heinz-new-unified-dashboard.jpg" alt="Kraft Heinz Sales Tech unified daily sales dashboard" width="768" height="446" loading="lazy" decoding="async" /><span class="ps-badge">See the Kraft Heinz case&nbsp;&rarr;</span></a>
-          </div>
-          <div data-r="process-hl" style="padding: 30px 32px; background: #8B1A1F; color: #F2F0EC; border-radius: 24px">
-            <div class="ps-stack">
+      </div>
+      <a class="pw-card" href="{{ active.href }}" aria-label="{{ active.cardLabel }}" data-track="process_case_click" data-track-location="{{ active.trackLoc }}">
+        <div class="pw-media">
+              <div class="pw-shot pw-fit" aria-hidden="{{ pw.h0 }}" style="opacity: {{ pw.o0 }}; visibility: {{ pw.v0 }}"><img src="cases/assets/coca-cola-ko-boss-old-version-audit-desktop.jpg" alt="Annotated audit of the old Coca-Cola KO Boss desktop page, shared with stakeholders before the redesign" width="1800" height="1058" loading="lazy" decoding="async" /></div>
+              <div class="pw-shot pw-cover" aria-hidden="{{ pw.h1 }}" style="opacity: {{ pw.o1 }}; visibility: {{ pw.v1 }}"><img src="cases/assets/audi-onboarding-paper-sketches.jpg" alt="Paper sketches of the myAudi maintenance flow" width="1024" height="701" loading="lazy" decoding="async" /></div>
+              <div class="pw-shot pw-cover pw-pos-left" aria-hidden="{{ pw.h2 }}" style="opacity: {{ pw.o2 }}; visibility: {{ pw.v2 }}"><picture><source type="image/webp" srcset="cases/assets/pharosgraph-ds-tokens-in-code.webp" /><img src="cases/assets/pharosgraph-ds-tokens-in-code.png" alt="PharosGraph primitives in Figma next to the generated design-tokens.css" width="1158" height="556" loading="lazy" decoding="async" /></picture></div>
+              <div class="pw-shot pw-cover" aria-hidden="{{ pw.h3 }}" style="opacity: {{ pw.o3 }}; visibility: {{ pw.v3 }}"><img src="cases/assets/kraft-heinz-new-unified-dashboard.jpg" alt="Kraft Heinz Sales Tech unified daily sales dashboard" width="768" height="446" loading="lazy" decoding="async" /></div>
+          <span class="pw-count">{{ active.count }}</span>
+        </div>
+        <div class="pw-proof">
+          <div class="pw-proof-text">
+            <span class="pw-label">{{ active.proofLabel }}</span>
+            <div class="pw-stack">
               <sc-for list="{{ leadership }}" as="l" hint-placeholder-count="4">
-                <p aria-hidden="{{ l.hidden }}" style="color: rgba(242,240,236,0.9); font-size: 15px; line-height: 1.55; visibility: {{ l.vis }}">{{ l.highlight }}</p>
+                <p class="pw-quote" aria-hidden="{{ l.hidden }}" style="opacity: {{ l.op }}; visibility: {{ l.vis }}">{{ l.highlight }}</p>
               </sc-for>
             </div>
           </div>
+          <span class="pw-btn" aria-hidden="true">See the case&nbsp;&rarr;</span>
         </div>
-      </div>
-    </div>
+      </a>
     </div>
   </div>
 </section>
@@ -955,10 +981,10 @@ class Component extends DCLogic {
     }));
 
     const leadershipRaw = [
-      { n: '01', tag: 'Align', title: 'Alignment before the file opens.', body: 'Stakeholder reviews, roadmaps and OKRs tied to what the business already measures. I lead people the same way: weekly one on ones, honest feedback and growth plans built around what someone ships.', highlight: 'Twenty six stakeholders, five countries, one design. At Coca-Cola, plant visits and reviews made agreement a formality by the time screens shipped. Along the way, ten designers mentored across the world.' },
-      { n: '02', tag: 'Discover', title: 'Paper to hi-fi, fast.', body: 'Surveys, interviews, personas and business rules first, then prototypes and usability tests. AI speeds up the research without replacing the judgment behind it.', highlight: 'AI drafts the map, I choose the route. On Audi\u2019s onboarding flow, AI clustered patterns from dozens of interviews in hours, usability testing surfaced the gaps, and I sketched the prototype by hand before refining it.' },
-      { n: '03', tag: 'Build', title: 'One system, from Figma to code.', body: 'Components, tokens and governance that keep teams aligned after the people who built them move on, handed off as code and followed through QA until production matches the decision.', highlight: 'Design systems for Coca-Cola, RHI Magnesita, Kraft Heinz and PharosGraph. At PharosGraph the system lived as semantic tokens and markdown that Claude Code built from directly, cutting content production from 18 hours to 75 minutes.' },
-      { n: '04', tag: 'Measure', title: 'Launch is where the data starts.', body: 'Product, brand and go to market under one voice, with analytics closing the loop on what to fix next.', highlight: 'At Kraft Heinz, sales reporting that ate 20 hours a month now loads in 2 seconds, in one dashboard suite. At PharosGraph, one in five leads converted, and an analytics audit caught a tracking gap that was hiding retention data.' },
+      { n: '01', href: '/cases/coke-ko-boss.html', proofLabel: 'Proof \u00b7 Coca-Cola \u00b7 KO Boss', caseName: 'Coca-Cola KO Boss', tag: 'Align', title: 'Alignment before the file opens.', body: 'Stakeholder reviews, roadmaps and OKRs tied to what the business already measures. I lead people the same way: weekly one on ones, honest feedback and growth plans built around what someone ships.', highlight: 'Twenty six stakeholders, five countries, one design. At Coca-Cola, plant visits and reviews made agreement a formality by the time screens shipped. Along the way, ten designers mentored across the world.' },
+      { n: '02', href: '/cases/audi-onboarding.html', proofLabel: 'Proof \u00b7 Audi \u00b7 myAudi', caseName: 'Audi myAudi', tag: 'Discover', title: 'Paper to hi-fi, fast.', body: 'Surveys, interviews, personas and business rules first, then prototypes and usability tests. AI speeds up the research without replacing the judgment behind it.', highlight: 'AI drafts the map, I choose the route. On Audi\u2019s onboarding flow, AI clustered patterns from dozens of interviews in hours, usability testing surfaced the gaps, and I sketched the prototype by hand before refining it.' },
+      { n: '03', href: '/cases/pharosgraph.html', proofLabel: 'Proof \u00b7 PharosGraph', caseName: 'PharosGraph', tag: 'Build', title: 'One system, from Figma to code.', body: 'Components, tokens and governance that keep teams aligned after the people who built them move on, handed off as code and followed through QA until production matches the decision.', highlight: 'Design systems for Coca-Cola, RHI Magnesita, Kraft Heinz and PharosGraph. At PharosGraph the system lived as semantic tokens and markdown that Claude Code built from directly, cutting content production from 18 hours to 75 minutes.' },
+      { n: '04', href: '/cases/sales-tech-ecosystem.html', proofLabel: 'Proof \u00b7 Kraft Heinz \u00b7 Sales Tech', caseName: 'Kraft Heinz Sales Tech', tag: 'Measure', title: 'Launch is where the data starts.', body: 'Product, brand and go to market under one voice, with analytics closing the loop on what to fix next.', highlight: 'At Kraft Heinz, sales reporting that ate 20 hours a month now loads in 2 seconds, in one dashboard suite. At PharosGraph, one in five leads converted, and an analytics audit caught a tracking gap that was hiding retention data.' },
     ];
 
     const step = Math.min(this.state.step, leadershipRaw.length - 1);
@@ -970,13 +996,23 @@ class Component extends DCLogic {
       activeBg: i === step ? 'rgba(255,255,255,0.05)' : 'transparent',
       activeColor: i === step ? '#F2F0EC' : 'rgba(242,240,236,0.6)',
       activeNum: i === step ? '#E5484D' : 'rgba(242,240,236,0.62)',
-      vis: i === step ? 'visible' : 'hidden',   /* all steps stay in the layout so the section keeps the height of the longest */
+      /* accordion row (one open at a time) and the proof text stack (all kept in the layout so the card keeps the height of the longest) */
+      openAttr: i === step ? 'true' : 'false',
+      expanded: i === step ? 'true' : 'false',
+      sign: i === step ? '\u2212' : '+',
+      rows: i === step ? '1fr' : '0fr',
+      headId: 'pw-head-' + l.n, panelId: 'pw-panel-' + l.n,
+      vis: i === step ? 'visible' : 'hidden',
+      op: i === step ? '1' : '0',
       hidden: i === step ? 'false' : 'true',
+      count: l.n + ' of 0' + leadershipRaw.length,
+      cardLabel: 'See the ' + l.caseName + ' case',
+      trackLoc: 'how_i_work_' + l.n,
     }));
     const active = leadership[step];
     /* How I work images: all four stay stacked (so switching never flickers); only the current one shows */
-    const ps = {};
-    leadershipRaw.forEach((l, i) => { const on = i === step; ps['o' + i] = on ? '1' : '0'; ps['v' + i] = on ? 'visible' : 'hidden'; ps['h' + i] = on ? 'false' : 'true'; ps['t' + i] = on ? '0' : '-1'; });
+    const pw = {};
+    leadershipRaw.forEach((l, i) => { const on = i === step; pw['o' + i] = on ? '1' : '0'; pw['v' + i] = on ? 'visible' : 'hidden'; pw['h' + i] = on ? 'false' : 'true'; });
 
     const cv = [
       { year: '2026', role: 'UX/UI Design Consultant', org: 'Radix, for a US healthcare company', place: 'US' },
@@ -1008,7 +1044,7 @@ class Component extends DCLogic {
       return { ...it, href: it.href || ('#' + it.id), color: on ? '#8B1A1F' : '#6B6A66', weight: on ? 600 : 400, bar: on ? '#8B1A1F' : 'transparent' };
     });
 
-    return { projects, leadership, active, ps, navItems, cv,
+    return { projects, leadership, active, pw, navItems, cv,
       menuOpenAttr: this.state.menuOpen ? 'true' : 'false',
       toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, testimonials, videoRef: this.videoRef, imgRef: this.imgRef, year: new Date().getFullYear() };
   }

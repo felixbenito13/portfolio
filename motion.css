@@ -33,15 +33,6 @@ html.motion .fx img, html.motion .fx video { opacity: 0; filter: blur(18px); tra
 html.motion .fx.in img, html.motion .fx.in video { opacity: 1; filter: blur(0); transform: scale(1); }
 html.motion .fx.in:hover img, html.motion .fx.in:hover video { transform: scale(1.04); transition-delay: 0s; transition-duration: 1.2s; }
 
-/* ── 2 · How I work: pinned, scroll walks the six steps ───────────────────────── */
-@media (min-width: 1081px) and (min-height: 700px) {
-  html.motion.pin-on [data-r="process-pin"] { height: calc(100vh + 4 * 55vh); }
-  html.motion.pin-on [data-r="process-pin"] > [data-r="process"] { position: sticky; top: max(96px, calc(50vh - 290px)); }
-  html.motion.pin-on [data-r="process-content"] { transition: opacity .25s ease, transform .45s var(--ease-out); }
-  html.motion.pin-on [data-r="process-content"].swap { opacity: 0; transform: translateY(14px); transition-duration: 0s; }
-  html.motion.pin-on [data-r="process-tabs"] { position: relative; }
-  html.motion.pin-on [data-r="process-tabs"]::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: var(--pp, 0%); background: rgba(178,52,57,.55); pointer-events: none; transition: height .2s linear; }
-}
 
 /* ── 8 · Experience: header stays while the career scrolls ────────────────────── */
 @media (min-width: 1000px) {
@@ -111,12 +102,6 @@ h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Inter Tight', system-ui, s
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .logo-marquee { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) { .logo-marquee { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 20px; } }
 
-/* ── How I work: the red proof card never grows taller than the text beside it ─ */
-@media (min-width: 800px) {
-  [data-r="process-content"] { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) !important; }
-  [data-r="process-hl"] { padding: 22px 24px !important; align-self: start; }
-  [data-r="process-hl"] p { font-size: 14.5px !important; line-height: 1.5 !important; }
-}
 
 /* ── Hero portrait: four stacked expressions, one visible at a time ───────── */
 .portrait .pf { position: absolute; inset: 0; display: block; opacity: 0; z-index: 0;
@@ -158,7 +143,3 @@ h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Inter Tight', system-ui, s
 .lm-link { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; color: inherit; }
 .lm-link:focus-visible { outline-offset: -4px; }
 .lm-row:focus-within .lm-track { animation-play-state: paused; }
-
-/* ── How I work, click mode: text, card and image change with a 250 ms fade ── */
-html.motion [data-r="process-content"].swap-c { opacity: 0; transition: none; }
-html.motion:not(.pin-on) [data-r="process-content"] { transition: opacity .25s ease; }
