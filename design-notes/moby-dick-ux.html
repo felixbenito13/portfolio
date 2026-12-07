@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HM56LQNL1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HM56LQNL1F');
+</script>
+  <!-- ============================ BASIC META ============================ -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moby Dick Has a UX Problem | Design Notes #04</title>
+  <meta name="description" content="It took me 3 months to finish Moby Dick. A great start, then 500 pages of technical detail. What a classic book teaches about user flows and engagement." />
+  <meta name="author" content="Felix Benito" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="canonical" href="https://felixbenito.com/design-notes/moby-dick-ux.html" />
+
+  <!-- ============================ OPEN GRAPH ============================ -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://felixbenito.com/design-notes/moby-dick-ux.html" />
+  <meta property="og:title" content="Moby Dick Has a UX Problem" />
+  <meta property="og:description" content="It took me 3 months to finish Moby Dick. A great start, then 500 pages of technical detail. What a classic book teaches about user flows and engagement." />
+  <meta property="og:image" content="https://felixbenito.com/design-notes/assets/moby-dick-ux-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Moby Dick Has a UX Problem: an open Spanish edition of Moby Dick at the chapter El Púlpito, held up over the ocean" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Felix Benito" />
+  <meta property="article:published_time" content="2026-12-06" />
+  <meta property="article:section" content="Craft" />
+  <meta property="article:author" content="Felix Benito" />
+
+  <!-- ============================ TWITTER ============================ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moby Dick Has a UX Problem" />
+  <meta name="twitter:description" content="It took me 3 months to finish Moby Dick. A great start, then 500 pages of technical detail. What a classic book teaches about user flows and engagement." />
+  <meta name="twitter:image" content="https://felixbenito.com/design-notes/assets/moby-dick-ux-cover.jpg" />
+  <meta name="twitter:image:alt" content="Moby Dick Has a UX Problem: an open Spanish edition of Moby Dick at the chapter El Púlpito, held up over the ocean" />
+
+  <!-- ============================ SCHEMA (BlogPosting) ============================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Moby Dick Has a UX Problem",
+    "description": "It took me 3 months to finish Moby Dick. A great start, then 500 pages of technical detail. What a classic book teaches about user flows and engagement.",
+    "image": "https://felixbenito.com/design-notes/assets/moby-dick-ux-cover.jpg",
+    "url": "https://felixbenito.com/design-notes/moby-dick-ux.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Felix Benito",
+      "jobTitle": "Design Lead",
+      "url": "https://felixbenito.com/",
+      "sameAs": [
+        "https://www.linkedin.com/in/felix-benito/"
+      ]
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Felix Benito"
+    },
+    "keywords": "user flow, user engagement, UX lessons, product design, user experience, drop-off, Moby Dick",
+    "about": [
+      { "@type": "Thing", "name": "User Experience" },
+      { "@type": "Thing", "name": "User Flow" },
+      { "@type": "Book", "name": "Moby-Dick", "author": { "@type": "Person", "name": "Herman Melville" } }
+    ]
+  }
+  </script>
+
+  <!-- ============================ FAVICON ============================ -->
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+
+  <!-- ============================ PERFORMANCE ============================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css?v=61" />
+  <link rel="stylesheet" href="design-notes-shell.css?v=6" />
+  <link rel="stylesheet" href="../a11y.css?v=2" />
+  <script src="../loading.js?v=2"></script>
+  <script src="/tab-title.js?v=1" defer></script>
+  <!-- the pre-rendered copy in #root is for crawlers and readers without JavaScript; with JS on,
+       it stays invisible for a moment so the animated page does not flash in twice -->
+  <style>html.ssr-wait #root > [data-ssr] { opacity: 0; animation: ssrShow 0s linear 4s forwards; } @keyframes ssrShow { to { opacity: 1; } }</style>
+  <script>try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ssr-wait'); } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="root"><!-- prerender:start --><div data-ssr><div class="page-mount"><nav class="nav"><div class="shell nav-inner"><a href="/" class="nav-brand"><img src="../assets/felix-benito-logo.png?v=2" alt="Felix Benito, design and brand lead, home" class="nav-logo" width="931" height="232"/></a><div class="nav-links"><a href="/#work">Cases</a><a href="/#practice">How I work</a><a href="/#cv">CV</a><a href="/#me">Me</a><a href="/design-notes/" class="active">Design Notes</a><a href="/#contact">Contact</a></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></nav><main id="main" tabindex="-1"><header class="notes-hero note-hero"><div class="shell"><div class="notes-hero-top"><a href="/design-notes/" class="back-link"><span>←</span> Back to Design Notes</a><span class="note-tag">Craft</span></div><div class="reveal"><h1 class="note-title">Moby Dick Has a UX Problem</h1><p class="note-sub">Design Notes #04. What a 3-month read taught me about keeping people engaged until the end.</p><span class="note-meta">Dec 2026 · 2 min read</span></div></div><div class="shell note-cover-wrap"><div class="note-cover reveal"><img src="assets/moby-dick-ux-cover.jpg" alt="Moby Dick Has a UX Problem: an open Spanish edition of Moby Dick at the chapter El Púlpito, held up over the ocean" width="1200" height="630" fetchpriority="high"/></div></div></header><div class="note-main"><div class="shell note-article"><p class="note-p reveal">How can one of the greatest classics of all time have bad UX? Let me explain.</p><p class="note-p reveal">Yesterday I finally finished <a href="https://en.wikipedia.org/wiki/Moby-Dick" target="_blank" rel="noopener">Moby Dick</a>, one of the <a href="/design-notes/where-creativity-comes-from.html">great classics</a> of American literature. It took me 3 months.</p><p class="note-p reveal">The reason? Somewhere in the middle of the book, and of my patience.</p><h2 class="note-h2 reveal">A Great First Flow</h2><p class="note-p reveal">The first 200 pages hook you right away. I read them in 4 days. The characters have strong personalities and behave in surprising ways, and I just wanted to keep reading, discovering things and moving forward.</p><figure class="note-image reveal note-image-portrait"><div class="note-image-frame"><img src="assets/moby-dick-ux-reading.jpg" alt="Reading Moby Dick by the sea - Hand holding an open Spanish edition of Moby Dick at the chapter El Púlpito, with the ocean and green plants in the background" width="960" height="1200" loading="lazy" decoding="async"/></div><figcaption>Chapter VIII, page 97: still in the part I read in 4 days.</figcaption></figure><h2 class="note-h2 reveal">Then the Experience Breaks</h2><p class="note-p reveal">Then the next 500 pages turn into technical explanations: long descriptions of how the ships work, the tools, and even the methods for hunting whales.</p><p class="note-p reveal">It took me so long that I almost gave up. I only kept going because I like to finish what I start, so I pushed through the boring pages until the end.</p><h2 class="note-h2 reveal">What This Means for Design</h2><p class="note-p reveal">Today, users are one click away from leaving a product they don’t enjoy. They won’t push through the boring part the way I did.</p><p class="note-p reveal">That’s why designers need to <a href="/cases/audi-onboarding.html">map the entire user flow</a> and keep people engaged from start to finish, not just in the first steps.</p><p class="note-p reveal">The book did the opposite: an amazing start, and then a journey that got harder and harder to complete.</p><h2 class="note-h2 reveal">Your Turn</h2><p class="note-p reveal">Have you read Moby Dick? What did you think? Am I being too hard on <a href="https://en.wikipedia.org/wiki/Herman_Melville" target="_blank" rel="noopener">Herman Melville</a>?</p><p class="note-p reveal">And a confession: I was on the whale’s side. I was rooting for the whale. I don’t enjoy the hunting part.</p></div></div><section class="section note-related" aria-labelledby="keep-reading"><div class="shell"><h2 id="keep-reading" class="sr-only">Keep reading</h2><span class="eyebrow no-dot reveal" aria-hidden="true">Keep reading</span><div class="notes-grid"><a href="/design-notes/where-creativity-comes-from.html" class="note-card reveal" style="--rd:0ms"><div class="note-card-img"><img src="assets/where-creativity-comes-from-cover.jpg" alt="Where Creativity Comes From, a Design Notes creativity post by Felix Benito" width="1200" height="630" loading="lazy"/></div><div class="note-card-body"><span class="note-tag">Creativity</span><h3>Where Creativity Comes From</h3><p>Ideas rarely show up on demand. Six habits, almost none of them in front of a screen, that keep my creative mind rested, curious and open.</p><span class="note-card-meta">Oct 2026 · 4 min read</span></div></a><a href="/design-notes/breakdown-02-globo-homepage.html" class="note-card reveal" style="--rd:60ms"><div class="note-card-img"><img src="assets/breakdown-02-globo-homepage-cover.jpg" alt="Breakdown #02, Users should be in control, a UX breakdown of the Globo homepage by Felix Benito" width="1200" height="630" loading="lazy"/></div><div class="note-card-body"><span class="note-tag">Breakdown</span><h3>Users Should Be in Control</h3><p>Globo.com, one of Brazil’s best-known portals, broken down: menu, grid, color palette, highlights, big numbers, and the autoplay video that takes control away.</p><span class="note-card-meta">Nov 2026 · 5 min read</span></div></a></div></div></section></main><footer id="contact" class="section footer"><div class="shell"><div class="footer-inner"><div class="reveal"><span class="eyebrow no-dot" style="margin-bottom:18px;display:inline-block">Contact</span><h2>Hiring a design lead<em>?</em><br/>Let’s talk<em>.</em></h2><a class="btn primary" href="mailto:contact@felixbenito.com" style="margin-top:28px">contact@felixbenito.com <span class="arrow">→</span></a></div><div class="reveal" style="--rd:120ms"><div class="col-h">Elsewhere</div><ul><li><a href="https://www.linkedin.com/in/felix-benito/" target="_blank" rel="noreferrer">LinkedIn ↗</a></li><li><a href="/design-notes/">Design Notes ↗</a></li><li><a href="../assets/Felix_Benito_Design_Lead_CV.pdf?v=2" target="_blank" rel="noreferrer">CV (PDF) ↗</a></li></ul></div><div class="reveal" style="--rd:180ms"><div class="col-h">Open to</div><ul><li>Design lead &amp; head of design roles</li><li>AI product design engagements</li><li>Design system audits</li><li>Speaking &amp; workshops</li></ul></div></div><div class="footer-base"><span>© 2007–2026 Felix Benito</span><span class="footer-credits"><span class="footer-coffee"><span aria-hidden="true" style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 5.5h9v4a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3v-4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M11.5 6.5h1.4a1.6 1.6 0 0 1 0 3.2h-1.4" stroke="currentColor" stroke-width="1.3"></path><path d="M5 1.6c-.5.7-.5 1.3 0 2M8 1.6c-.5.7-.5 1.3 0 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></span>Hand-built with coffee</span><span class="footer-a11y"><span aria-hidden="true" style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.3"></circle><circle cx="8" cy="4.5" r="1.1" fill="currentColor"></circle><path d="M4.6 6.5 8 7.2l3.4-.7M8 7.2v2.5m0 0-1.7 2.9M8 9.7l1.7 2.9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Built and tested for <a href="/accessibility.html">accessibility</a> (WCAG 2.2 AA)</span></span></span></div></div></footer></div></div><!-- prerender:end --></div>
+  <script src="../a11y.js?v=3" defer></script>
+
+  <script>window.CURRENT_NOTE_SLUG = 'moby-dick-ux';</script>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+
+  <script src="design-notes-data.js?v=7"></script>
+  <script src="design-notes-app.js?v=6"></script>
+</body>
+</html>

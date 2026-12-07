@@ -10,9 +10,49 @@ const NOTE_CATEGORIES = [
   { id: 'breakdown',  label: 'Breakdown' },
 ];
 
-const NOTE_ORDER = ['turn-off-the-ai', 'breakdown-03-younger-self', 'breakdown-02-globo-homepage', 'breakdown-01-amazon-homepage', 'where-creativity-comes-from', 'alignment-happens-before-the-file-opens'];
+const NOTE_ORDER = ['moby-dick-ux', 'turn-off-the-ai', 'breakdown-03-younger-self', 'breakdown-02-globo-homepage', 'breakdown-01-amazon-homepage', 'where-creativity-comes-from', 'alignment-happens-before-the-file-opens'];
 
 const NOTES = {
+
+  'moby-dick-ux': {
+    slug: 'moby-dick-ux',
+    category: 'craft',
+    categoryLabel: 'Craft',
+    title: 'Moby Dick Has a UX Problem',
+    subtitle: 'Design Notes #04. What a 3-month read taught me about keeping people engaged until the end.',
+    date: '2026-12-06',
+    dateLabel: 'Dec 2026',
+    readTime: '2 min read',
+    cover: 'assets/moby-dick-ux-cover.jpg',
+    coverAlt: 'Moby Dick Has a UX Problem: an open Spanish edition of Moby Dick at the chapter El Púlpito, held up over the ocean',
+    excerpt: 'It took me 3 months to finish Moby Dick: 200 pages in 4 days, then 500 pages of technical detail. What a classic teaches about user flows and engagement.',
+    metaDescription: 'It took me 3 months to finish Moby Dick. A great start, then 500 pages of technical detail. What a classic book teaches about user flows and engagement.',
+    related: ['where-creativity-comes-from', 'breakdown-02-globo-homepage'],
+    body: [
+      { type: 'p', text: 'How can one of the greatest classics of all time have bad UX? Let me explain.' },
+      { type: 'p', text: 'Yesterday I finally finished [Moby Dick](https://en.wikipedia.org/wiki/Moby-Dick), one of the [great classics](/design-notes/where-creativity-comes-from.html) of American literature. It took me 3 months.' },
+      { type: 'p', text: 'The reason? Somewhere in the middle of the book, and of my patience.' },
+
+      { type: 'h2', text: 'A Great First Flow' },
+      { type: 'p', text: 'The first 200 pages hook you right away. I read them in 4 days. The characters have strong personalities and behave in surprising ways, and I just wanted to keep reading, discovering things and moving forward.' },
+      { type: 'image', portrait: true, src: 'assets/moby-dick-ux-reading.jpg', w: 960, h: 1200,
+        alt: 'Reading Moby Dick by the sea - Hand holding an open Spanish edition of Moby Dick at the chapter El Púlpito, with the ocean and green plants in the background',
+        caption: 'Chapter VIII, page 97: still in the part I read in 4 days.' },
+
+      { type: 'h2', text: 'Then the Experience Breaks' },
+      { type: 'p', text: 'Then the next 500 pages turn into technical explanations: long descriptions of how the ships work, the tools, and even the methods for hunting whales.' },
+      { type: 'p', text: 'It took me so long that I almost gave up. I only kept going because I like to finish what I start, so I pushed through the boring pages until the end.' },
+
+      { type: 'h2', text: 'What This Means for Design' },
+      { type: 'p', text: 'Today, users are one click away from leaving a product they don’t enjoy. They won’t push through the boring part the way I did.' },
+      { type: 'p', text: 'That’s why designers need to [map the entire user flow](/cases/audi-onboarding.html) and keep people engaged from start to finish, not just in the first steps.' },
+      { type: 'p', text: 'The book did the opposite: an amazing start, and then a journey that got harder and harder to complete.' },
+
+      { type: 'h2', text: 'Your Turn' },
+      { type: 'p', text: 'Have you read Moby Dick? What did you think? Am I being too hard on [Herman Melville](https://en.wikipedia.org/wiki/Herman_Melville)?' },
+      { type: 'p', text: 'And a confession: I was on the whale’s side. I was rooting for the whale. I don’t enjoy the hunting part.' },
+    ],
+  },
 
   'turn-off-the-ai': {
     slug: 'turn-off-the-ai',
@@ -76,7 +116,7 @@ const NOTES = {
     coverAlt: 'Breakdown #03, What I’d tell my younger self as a designer: Felix Benito at age 4 and at age 36, 18 years in design',
     excerpt: 'Six things I’d do earlier if I could start again: UX and UI, English and Spanish, smart courses, the classic books, business and negotiation, and code.',
     metaDescription: 'A design & brand lead’s 6 lessons from 18 years in design: focus on UX early, learn languages, take focused courses, read the classics, learn business and code.',
-    related: ['where-creativity-comes-from', 'alignment-happens-before-the-file-opens'],
+    related: ['moby-dick-ux', 'where-creativity-comes-from'],
     body: [
       { type: 'video', src: 'assets/breakdown-03-younger-self.mp4', poster: 'assets/breakdown-03-younger-self-poster.jpg', w: 1600, h: 852,
         label: 'Breakdown #03 video with captions: Felix Benito shares six lessons he would tell his younger self as a designer, over a board with photos of him at age 4 and age 36',
@@ -328,7 +368,7 @@ const NOTES = {
 
       { type: 'h3', text: '6. Read the Classics' },
       { type: 'p', text: 'The classics of literature earned that label for a reason: thousands of people have enjoyed them and taken different lessons from them over the years. I really recommend them.' },
-      { type: 'p', text: 'Right now I’m reading Moby Dick by Herman Melville, and to my surprise, I’m really enjoying that adventure at sea. Imagining the scenarios, the descriptions and the way the story unfolds will certainly help improve your creativity.' },
+      { type: 'p', text: 'Right now I’m reading [Moby Dick by Herman Melville](/design-notes/moby-dick-ux.html), and to my surprise, I’m really enjoying that adventure at sea. Imagining the scenarios, the descriptions and the way the story unfolds will certainly help improve your creativity.' },
       { type: 'image', src: 'assets/creativity-reading-the-classics.jpg', w: 1200, h: 630,
         alt: 'Open book on the chapter Analyzing the Competition, with the opening quote highlighted in yellow and a highlighter beside it',
         caption: 'Reading with a highlighter in hand. Literature for imagination, strategy books for method.' },

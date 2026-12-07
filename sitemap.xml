@@ -2,79 +2,85 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://felixbenito.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/cases/audi-onboarding.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/cases/coke-ko-boss.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/cases/ladle-slag-model.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/cases/pharosgraph.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/cases/sales-tech-ecosystem.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/alignment-happens-before-the-file-opens.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/breakdown-01-amazon-homepage.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/breakdown-02-globo-homepage.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/breakdown-03-younger-self.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://felixbenito.com/design-notes/moby-dick-ux.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/turn-off-the-ai.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://felixbenito.com/design-notes/where-creativity-comes-from.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

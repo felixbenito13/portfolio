@@ -244,6 +244,7 @@
   background: #FFFFFF;
 }
 .note-image-frame img { width: 100%; height: auto; display: block; }
+.note-image-portrait { max-width: 480px; margin-left: auto; margin-right: auto; }   /* tall photos stay readable without filling the screen */
 .note-image-frame video { width: 100%; height: auto; display: block; background: #0A0A0A; }
 .note-disclaimer { font-size: 13px; color: var(--muted, #6B6A66); font-style: italic; }
 .note-image figcaption {

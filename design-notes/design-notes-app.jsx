@@ -312,7 +312,7 @@ function renderBlock(b, i) {
       return <p key={i} className="note-p reveal">{rich(b.text)}</p>;
     case 'image':
       return (
-        <figure key={i} className="note-image reveal">
+        <figure key={i} className={'note-image reveal' + (b.portrait ? ' note-image-portrait' : '')}>
           <div className="note-image-frame">
             <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" />
           </div>
