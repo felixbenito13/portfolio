@@ -49,9 +49,9 @@
 .notes-hero .eyebrow { color: rgba(242, 240, 236, 0.65); margin-bottom: 20px; }
 
 .notes-title {
-  font-size: clamp(40px, 5.6vw, 76px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: var(--t-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title) !important;
   font-weight: 600;
   color: #F2F0EC;
   max-width: 20ch;
@@ -125,9 +125,9 @@
 .note-card:hover .note-card-img img { transform: scale(1.04); }
 .note-card-body { display: flex; flex-direction: column; gap: 12px; }
 .note-card-body h3 {
-  font-size: clamp(20px, 1.9vw, 26px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: var(--t-card);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card) !important;
   font-weight: 600;
   color: var(--fg);
 }
@@ -166,9 +166,9 @@
   margin-bottom: 56px;
 }
 .note-title {
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
+  font-size: var(--t-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title) !important;
   font-weight: 600;
   color: #F2F0EC;
   max-width: 22ch;
@@ -204,9 +204,9 @@
 .note-article { max-width: 68ch; margin: 0 auto; }
 
 .note-h2 {
-  font-size: clamp(26px, 2.8vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: var(--t-section);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section) !important;
   font-weight: 600;
   color: var(--fg);
   margin-top: 64px;

@@ -1,0 +1,11 @@
+/* type-scale.css: the one title scale for the whole site (home, cases, Design Notes and articles).
+   Pages use these variables and never set their own title sizes. Tracking is applied with
+   !important where a title needs it, because the global heading rule resets letter-spacing. */
+:root {
+  --t-hero:    clamp(44px, 5.4vw, 84px);  --lh-hero: 1.04;    --ls-hero: -0.03em;
+  --t-title:   clamp(40px, 4.6vw, 66px);  --lh-title: 1.06;   --ls-title: -0.03em;
+  --t-list:    clamp(30px, 3.4vw, 48px);  --lh-list: 1.08;    --ls-list: -0.025em;
+  --t-section: clamp(28px, 2.8vw, 40px);  --lh-section: 1.12; --ls-section: -0.02em;
+  --t-sub:     clamp(22px, 1.95vw, 28px); --lh-sub: 1.18;     --ls-sub: -0.018em;
+  --t-card:    clamp(20px, 1.67vw, 24px); --lh-card: 1.22;    --ls-card: -0.012em;
+}

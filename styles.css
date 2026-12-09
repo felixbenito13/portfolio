@@ -812,9 +812,9 @@ h1, h2, h3, h4, h5 { margin: 0; font-weight: 700; letter-spacing: 0; text-wrap: 
   align-items: start;
 }
 .footer h2 {
-  font-size: var(--t-2);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: var(--t-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title) !important;
   max-width: 14ch;
 }
 .footer h2 em { font-style: normal; color: var(--accent); }

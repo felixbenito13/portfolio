@@ -34,7 +34,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="motion.css?v=14" />
+<link rel="stylesheet" href="/type-scale.css?v=1" />
+<link rel="stylesheet" href="motion.css?v=15" />
 <link rel="stylesheet" href="a11y.css?v=2" />
 <script>try{window.__videosPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},6000)}}catch(e){}</script>
 <script src="./support.js" defer></script>
@@ -241,9 +242,9 @@
     p { text-wrap: pretty; }
     h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
     /* one title scale for the whole home: section titles, case titles and the hero */
-    .section-title { font-size: clamp(40px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.03em !important; }   /* beats the global heading reset */
-    .case-title { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.025em !important; }
-    .hero-title { font-size: clamp(44px, 5.4vw, 84px); }
+    .section-title { font-size: var(--t-title); line-height: var(--lh-title); letter-spacing: var(--ls-title) !important; }   /* sizes live in type-scale.css */
+    .case-title { font-size: var(--t-list); line-height: var(--lh-list); letter-spacing: var(--ls-list) !important; }
+    .hero-title { font-size: var(--t-hero); line-height: var(--lh-hero) !important; letter-spacing: var(--ls-hero) !important; }
     ul { list-style: none; padding: 0; margin: 0; }
     ::selection { background: #8B1A1F; color: #FAFAF7; }
     *, *::before, *::after { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cpath%20d%3D%22M4.5%202.6%2019%2013.4h-7.1l-2.6%206.6z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%238B1A1F%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, default !important; }
@@ -445,7 +446,7 @@
       </div>
       <div style="display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; gap: 36px">
         <div>
-          <h1 class="hero-title" style="line-height: 1.05; letter-spacing: -0.022em; font-weight: 600; color: #F2F0EC">Design lead for <em style="font-style: normal; color: #C9212B">complex enterprise products</em>.</h1>
+          <h1 class="hero-title" style=" font-weight: 600; color: #F2F0EC">Design lead for <em style="font-style: normal; color: #C9212B">complex enterprise products</em>.</h1>
           <p style="margin-top: 24px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; color: rgba(242,240,236,0.72); max-width: 60ch">For global brands like Audi and Coca-Cola, I design systems, data-heavy interfaces and AI-assisted workflows, from Figma to working code.</p>
           <p style="margin-top: 28px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,240,236,0.55); display: inline-flex; align-items: center; gap: 14px">Data&nbsp;products&nbsp;· Automotive&nbsp;· Food&nbsp;&amp;&nbsp;beverage&nbsp;· Industrial</p>
     <div data-r="hero-cta" style="display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 36px">

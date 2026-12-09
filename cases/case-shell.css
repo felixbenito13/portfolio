@@ -35,9 +35,9 @@
   color: rgba(242, 240, 236, 0.65);
 }
 .case-title {
-  font-size: clamp(40px, 5.6vw, 88px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: var(--t-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title) !important;
   font-weight: 600;
   color: #F2F0EC;
   max-width: 22ch;
@@ -155,9 +155,9 @@
   font-weight: 500;
 }
 .case-section-head h2 {
-  font-size: clamp(28px, 3vw, 44px);
-  line-height: 1.05;
-  letter-spacing: -0.022em;
+  font-size: var(--t-section);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section) !important;
   font-weight: 600;
   text-wrap: balance;
 }
@@ -402,9 +402,9 @@
   font-weight: 500;
 }
 .case-callout h3 {
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: var(--t-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-sub) !important;
   font-weight: 600;
   grid-column: 2;
   margin-top: -3px;
@@ -521,9 +521,9 @@
   color: var(--muted);
 }
 .case-next-card h3 {
-  font-size: 18px;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
+  font-size: var(--t-card);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card) !important;
   font-weight: 600;
 }
 
@@ -823,7 +823,7 @@ html.motion .clip-quick.in { opacity: 1; }
 .cg-slide-text .case-section-head { margin-bottom: 24px; }
 .cg-slide-text .case-lede { margin: 0 0 8px; grid-column: auto; }
 .cg-slide-text > .case-lede { margin-left: calc(80px + 24px); }
-.case-slide-title { font-size: clamp(28px, 3vw, 44px); line-height: 1.05; letter-spacing: -0.022em; font-weight: 600; text-wrap: balance; margin: 0; }
+.case-slide-title { font-size: var(--t-section); line-height: var(--lh-section); letter-spacing: var(--ls-section) !important; font-weight: 600; text-wrap: balance; margin: 0; }
 .case-slides .case-section-body > .cg { grid-column: 1 / -1; }
 @media (prefers-reduced-motion: reduce) { .cg-slide-text, .cg-slide-text.is-on { transition: none; } }
 @media (max-width: 720px) { .cg-slide-text > .case-lede { margin-left: 0; } }
