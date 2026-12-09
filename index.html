@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="a11y.css?v=2" />
 <script>try{window.__videosPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},6000)}}catch(e){}</script>
 <script src="./support.js" defer></script>
-<script src="motion.js?v=5" defer></script>
+<script src="motion.js?v=6" defer></script>
 <script src="a11y.js?v=3" defer></script>
 <script src="portrait.js?v=4" defer></script>
 <script src="latest-note.js?v=2" defer></script>
@@ -257,7 +257,6 @@
       [data-r="split"] { grid-template-columns: 1fr !important; gap: 18px !important; align-items: start !important; }
       [data-r="stats"] { grid-template-columns: 1fr !important; }
       [data-r="three"] { grid-template-columns: 1fr !important; gap: 32px !important; }
-      [data-r="edu3"] { grid-template-columns: 1fr !important; }
       [data-r="footer"] { grid-template-columns: 1fr !important; }
       [data-r="cv-row"] { grid-template-columns: 1fr !important; gap: 4px !important; }
       [data-r="cv-row"] span:last-child { text-align: left !important; }
@@ -278,7 +277,6 @@
 
     @media (min-width: 800px) and (max-width: 1024px) {
       [data-r="three"] { grid-template-columns: repeat(2, 1fr) !important; gap: 28px !important; }
-      [data-r="edu3"] { grid-template-columns: repeat(2, 1fr) !important; }
       [data-r="stats"] { grid-template-columns: repeat(2, 1fr) !important; }
       [data-r="footer"] { grid-template-columns: repeat(2, 1fr) !important; }
       [data-r="footer"] > div:first-child { grid-column: 1 / -1; }
@@ -318,7 +316,6 @@
       [data-r="stats"] p { font-size: 13.5px !important; }
       [data-r="stats"] > div { padding: 12px 12px !important; min-height: 0 !important; }
       [data-r="three"] { gap: 18px !important; }
-      [data-r="edu3"] { grid-template-columns: 1fr !important; }
       [data-r="hero-cta"] { flex-wrap: wrap !important; justify-content: flex-start !important; }
       [data-r="hero-cta"] a { width: 100%; }
       [data-r="cv-row"] { grid-template-columns: 1fr !important; gap: 4px !important; }
@@ -333,7 +330,7 @@
     if (window.__revealRan) return;
     window.__revealRan = true;
 
-    var SEL = 'section > div > *, [data-r="case"], [data-r="three"] > *, [data-r="edu3"] figure, [data-r="cv-row"], [data-r="stats"] > *';
+    var SEL = 'section > div > *, [data-r="case"], [data-r="three"] > *, [data-r="cv-row"], [data-r="stats"] > *';
     var root = document.documentElement;
     var io = null, dead = false;
 
@@ -618,15 +615,39 @@
 
 <section id="formation" data-screen-label="Education" data-r="section" style="padding: 67px 0 86px; background: #0A0A0A; color: #F2F0EC; border-bottom: 1px solid rgba(255,255,255,0.10)">
   <div data-r="shell" style="max-width: 1440px; margin: 0 auto; padding: 0 28px">
-    <div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
       <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A87; display: inline-flex; align-items: center; gap: 10px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8B1A1F; display: inline-block"></span>Education</span>
       <h2 class="mh" style="font-size: clamp(28px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; color: #F2F0EC; text-wrap: balance"><span class="mw"><span>Always</span></span> <span class="mw"><span>learning,</span></span> <span class="mw"><span>always</span></span> <span class="mw"><span>shipping</span></span></h2>
       <p style="font-size: 17px; line-height: 1.65; color: rgba(242,240,236,0.72); max-width: 62ch; text-wrap: pretty">It started with a <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">degree in advertising</em>, where audience, narrative and brand are the entire craft. A <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">postgraduate degree in design</em> turned that craft into systems and products. An <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">MBA in strategic communication</em> added the business lens, positioning, framing, the discipline of saying no. Right now I am working toward my <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">NN/g UX Certification</em>, and I keep studying English, Spanish and Portuguese so the work lands wherever the team happens to be.</p>
-      <div data-r="edu3" style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; align-items: start">
-        <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/felix-benito-nng-ux-leader-course.jpg" alt="Felix Benito attending the NN/g UX Leader course on a video call, viewing the Essential Skills for Any UX Practitioner session" width="1200" height="674" loading="lazy" style="width: 100%; height: auto; object-fit: contain; border-radius: 2px" /><figcaption style="font-size: 13px; line-height: 1.5; color: rgba(242,240,236,0.62)">Live session from the NN/g UX Leader course, part of the certification I'm completing now.</figcaption></figure>
-        <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/felix-benito-google-ux-certificate.jpg" alt="Google Foundations of User Experience (UX) Design course certificate issued to Felix Benito through Coursera" width="1200" height="927" loading="lazy" style="width: 100%; height: auto; object-fit: contain; border-radius: 2px" /><figcaption style="font-size: 13px; line-height: 1.5; color: rgba(242,240,236,0.62)">My certificate for Google's Foundations of UX Design, completed through Coursera.</figcaption></figure>
-        <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/felix-benito-product-discovery-notes.jpg" alt="Handwritten study notes on product discovery beside an open copy of Inspired, on product-discovery principles" width="1200" height="700" loading="lazy" style="width: 100%; height: auto; object-fit: contain; border-radius: 2px" /><figcaption style="font-size: 13px; line-height: 1.5; color: rgba(242,240,236,0.62)">Notes on product discovery, written by hand while reading Inspired.</figcaption></figure>
-        <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/felix-benito-marketing-course-lima.jpg" alt="Felix Benito in an in-person digital marketing course in Lima, Peru, with the class working through a live campaign on screen" width="1200" height="1118" loading="lazy" style="width: 100%; height: auto; object-fit: contain; border-radius: 2px" /><figcaption style="font-size: 13px; line-height: 1.5; color: rgba(242,240,236,0.62)">In-person digital marketing course in Lima, Peru, running real campaigns in the classroom.</figcaption></figure>
+      <div data-r="three" data-edu style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 14px">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1A1A1A; border-radius: 2px"><img src="assets/felix-benito-nng-ux-leader-course.jpg" alt="Felix Benito attending the NN/g UX Leader course on a video call, viewing the Essential Skills for Any UX Practitioner session" width="1200" height="674" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 42% center" /></div>
+          <figcaption style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #E5484D; font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E5484D; display: inline-block"></span>NNg UX Leader</span>
+            <p style="font-size: 15px; line-height: 1.55; color: rgba(242,240,236,0.72); max-width: 38ch">Live session from the course, part of the certification I'm completing now.</p>
+          </figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1A1A1A; border-radius: 2px"><img src="assets/felix-benito-google-ux-certificate.jpg" alt="Google Foundations of User Experience (UX) Design course certificate issued to Felix Benito through Coursera" width="1200" height="927" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 20% top" /></div>
+          <figcaption style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #E5484D; font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E5484D; display: inline-block"></span>Google · Coursera</span>
+            <p style="font-size: 15px; line-height: 1.55; color: rgba(242,240,236,0.72); max-width: 38ch">My certificate for Google's Foundations of UX Design.</p>
+          </figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1A1A1A; border-radius: 2px"><img src="assets/felix-benito-product-discovery-notes.jpg" alt="Handwritten study notes on product discovery beside an open copy of Inspired, on product-discovery principles" width="1200" height="700" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center" /></div>
+          <figcaption style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #E5484D; font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E5484D; display: inline-block"></span>Reading Inspired</span>
+            <p style="font-size: 15px; line-height: 1.55; color: rgba(242,240,236,0.72); max-width: 38ch">Notes on product discovery, written by hand while reading.</p>
+          </figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1A1A1A; border-radius: 2px"><img src="assets/felix-benito-marketing-course-lima.jpg" alt="Felix Benito in an in-person digital marketing course in Lima, Peru, with the class working through a live campaign on screen" width="1200" height="1118" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center" /></div>
+          <figcaption style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #E5484D; font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E5484D; display: inline-block"></span>Lima, Peru</span>
+            <p style="font-size: 15px; line-height: 1.55; color: rgba(242,240,236,0.72); max-width: 38ch">In-person digital marketing course, running real campaigns in the classroom.</p>
+          </figcaption>
+        </figure>
       </div>
       <p style="font-size: 15px; line-height: 1.6; color: #8A8A87; max-width: 62ch; margin-top: 6px">I stay in constant development: taking courses and workshops, reading and summarizing books by hand, which is how I hold on to what I learn.</p>
     </div>

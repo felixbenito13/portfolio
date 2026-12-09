@@ -51,7 +51,7 @@
   function images() {
     var groups = [
       [].slice.call(document.querySelectorAll('[data-r="case"] > div:last-child')),
-      [].slice.call(document.querySelectorAll('[data-r="edu3"] figure')),
+      [].slice.call(document.querySelectorAll('#formation figure > div')),
       [].slice.call(document.querySelectorAll('#me figure > div'))
     ];
     var all = [];
