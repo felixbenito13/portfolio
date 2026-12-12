@@ -142,7 +142,7 @@
     var root = document.documentElement, MIN = 4500, MAX = 5200, EXIT = 900;   /* cup 0.5 s, typing 0.5 to ~2 s, line full at 4.3 s, exit from 4.5 s */
     root.classList.add('curtain');
     /* the coffee cup is needed the moment the curtain appears: fetch it first */
-    var CUP = 'assets/cafe-cup-steam.webp';
+    var CUP = 'assets/cafe-cup-steam.webp?v=2';
     try { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = CUP; pl.setAttribute('fetchpriority', 'high'); document.head.appendChild(pl); } catch (e) {}
     var el = null, t0 = 0, loaded = false, early = false, gone = false;
     function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
