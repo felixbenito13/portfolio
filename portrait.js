@@ -4,8 +4,8 @@
    Touch: one slow sequence on load, repeated once per tap on the photo.
    Everywhere: looks down while the page scrolls down and ahead, serious, while it scrolls up;
    0.7 s after scrolling stops he goes back to what the cursor asks (main on touch).
-   Smiles while the mobile menu is open.
-   Priority: menu open > scrolling > cursor zones, closed eyes and the touch sequence > main.
+   Smiles while the mobile menu is open, and for 900 ms after a click on a desktop menu link.
+   Priority: mobile menu open > desktop menu click > scrolling > cursor zones, closed eyes and the touch sequence > main.
    Reduced motion: main expression only. Timers pause when the hero is off screen
    or the tab is hidden. */
 (function () {
@@ -13,7 +13,7 @@
   try { RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (RM) return;
   var FINE = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var DWELL = 150, IDLE = 5000, STEP = 1500, FADE = 400, SCROLL_END = 700, SCROLL_MIN = 8;
+  var DWELL = 150, IDLE = 5000, STEP = 1500, FADE = 400, SCROLL_END = 700, SCROLL_MIN = 8, CLICK_HOLD = 900;
 
   var box, faces = {}, current = 'main', heroVisible = true, ready = false;
 
@@ -84,7 +84,7 @@
 
   function armIdle() {
     clearTimeout(idleTimer);
-    if (!heroVisible || document.hidden || scrolling || menuOpen) return;
+    if (!heroVisible || document.hidden || scrolling || menuOpen || clickHold) return;
     idleTimer = setTimeout(function () { if (heroVisible && !document.hidden) show('closed'); }, IDLE);
   }
 
@@ -92,7 +92,7 @@
     if (!ready) return;
     outside = false;
     mouseX = e.clientX; mouseY = e.clientY;
-    if (scrolling || menuOpen) return;               /* higher priority reactions own the face */
+    if (scrolling || menuOpen || clickHold) return;   /* higher priority reactions own the face */
     var zone = zoneOf(e.target);
     armIdle();
     if (current === 'closed') { lastZone = zone; pendingZone = null; clearTimeout(dwellTimer); show(zone); return; }
@@ -107,7 +107,7 @@
     if (e.relatedTarget || e.toElement) return;
     outside = true;
     clearTimeout(dwellTimer); pendingZone = null;
-    if (heroVisible && !document.hidden && !scrolling && !menuOpen) show('closed');
+    if (heroVisible && !document.hidden && !scrolling && !menuOpen && !clickHold) show('closed');
   }
 
   /* ── touch ───────────────────────────────────────────────────────────── */
@@ -148,7 +148,7 @@
   function scrollStopped() {
     scrollEnd = null;
     scrolling = false; scrollDir = null; anchorY = window.scrollY;
-    if (menuOpen) return;
+    if (menuOpen || clickHold) return;
     if (heroVisible && !document.hidden) show(baseFace());
     if (FINE) armIdle(); else resumeSequence();
   }
@@ -170,12 +170,32 @@
     }
     if (dir !== scrollDir) {
       scrollDir = dir;
-      if (!menuOpen && heroVisible && !document.hidden) show(dir === 'down' ? 'down' : 'main');
+      if (!menuOpen && !clickHold && heroVisible && !document.hidden) show(dir === 'down' ? 'down' : 'main');
     }
   }
   function onScroll() {
     if (scrolling) { clearTimeout(scrollEnd); scrollEnd = setTimeout(scrollStopped, SCROLL_END); }
     if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame);
+  }
+
+  /* ── desktop menu click ──────────────────────────────────────────────── */
+  var clickHold = false, holdTimer = null;
+  function onNavClick(e) {
+    var a = e.target && e.target.closest && e.target.closest('[data-r="nav-links"] a');
+    if (!a || !ready || menuOpen) return;
+    /* smile right away (no dwell), and never hold up the link: navigation goes on as usual */
+    clickHold = true;
+    clearTimers();
+    clearTimeout(holdTimer);
+    show('smile');
+    holdTimer = setTimeout(function () {
+      clickHold = false;
+      if (menuOpen) return;
+      if (!heroVisible || document.hidden) { show('main'); lastZone = 'main'; return; }
+      if (scrolling) { show(scrollDir === 'down' ? 'down' : 'main'); return; }
+      show(baseFace());
+      armIdle();
+    }, CLICK_HOLD);
   }
 
   /* ── mobile menu ─────────────────────────────────────────────────────── */
@@ -211,7 +231,7 @@
   /* ── visibility ──────────────────────────────────────────────────────── */
   function onHeroVisibility(visible) {
     heroVisible = visible;
-    if (scrolling || menuOpen) { if (!visible && FINE) clearTimers(); return; }
+    if (scrolling || menuOpen || clickHold) { if (!visible && FINE) clearTimers(); return; }
     if (FINE) {
       if (!visible) { clearTimers(); show('main'); lastZone = 'main'; }
       else if (outside) show('closed');
@@ -244,6 +264,7 @@
       preload();
       if (FINE) {
         document.addEventListener('mousemove', onMove, { passive: true });
+        document.addEventListener('click', onNavClick, true);
         document.addEventListener('mouseout', onLeaveWindow);
         armIdle();
       } else {
