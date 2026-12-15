@@ -2,6 +2,10 @@
    Desktop (mouse): looks at the text when the cursor is on it, smiles on the buttons,
    closes his eyes after 5 s of stillness or when the cursor leaves the window.
    Touch: one slow sequence on load, repeated once per tap on the photo.
+   Everywhere: looks down while the page scrolls down and ahead, serious, while it scrolls up;
+   0.7 s after scrolling stops he goes back to what the cursor asks (main on touch).
+   Smiles while the mobile menu is open.
+   Priority: menu open > scrolling > cursor zones, closed eyes and the touch sequence > main.
    Reduced motion: main expression only. Timers pause when the hero is off screen
    or the tab is hidden. */
 (function () {
@@ -9,7 +13,7 @@
   try { RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (RM) return;
   var FINE = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var DWELL = 150, IDLE = 5000, STEP = 1500, FADE = 400;
+  var DWELL = 150, IDLE = 5000, STEP = 1500, FADE = 400, SCROLL_END = 700, SCROLL_MIN = 8;
 
   var box, faces = {}, current = 'main', heroVisible = true, ready = false;
 
@@ -54,7 +58,7 @@
 
   /* preload the extra faces once the page has finished loading */
   function preload() {
-    ['smile', 'side', 'closed', 'logo'].forEach(function (f) {
+    ['smile', 'side', 'closed', 'logo', 'down'].forEach(function (f) {
       var i = img(f); if (!i) return;
       i.loading = 'eager';
       var pre = new Image();
@@ -80,13 +84,15 @@
 
   function armIdle() {
     clearTimeout(idleTimer);
-    if (!heroVisible || document.hidden) return;
+    if (!heroVisible || document.hidden || scrolling || menuOpen) return;
     idleTimer = setTimeout(function () { if (heroVisible && !document.hidden) show('closed'); }, IDLE);
   }
 
   function onMove(e) {
     if (!ready) return;
     outside = false;
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (scrolling || menuOpen) return;               /* higher priority reactions own the face */
     var zone = zoneOf(e.target);
     armIdle();
     if (current === 'closed') { lastZone = zone; pendingZone = null; clearTimeout(dwellTimer); show(zone); return; }
@@ -101,7 +107,7 @@
     if (e.relatedTarget || e.toElement) return;
     outside = true;
     clearTimeout(dwellTimer); pendingZone = null;
-    if (heroVisible && !document.hidden) show('closed');
+    if (heroVisible && !document.hidden && !scrolling && !menuOpen) show('closed');
   }
 
   /* ── touch ───────────────────────────────────────────────────────────── */
@@ -110,24 +116,102 @@
   function seqTick() {
     seqTimer = null;
     if (seqIndex < 0) return;
-    if (!heroVisible || document.hidden) return;   /* resumes from here when visible again */
+    if (!heroVisible || document.hidden || scrolling || menuOpen) return;   /* resumes from here later */
     show(SEQ[seqIndex]);
     seqIndex++;
     if (seqIndex >= SEQ.length) { seqIndex = -1; return; }
     seqTimer = setTimeout(seqTick, STEP);
   }
   function playSequence() {
+    if (menuOpen) return;
     if (seqIndex >= 0) return;                      /* already running */
     seqIndex = 0;
     clearTimeout(seqTimer);
     seqTimer = setTimeout(seqTick, 0);
   }
-  function resumeSequence() { if (seqIndex >= 0 && !seqTimer) seqTimer = setTimeout(seqTick, STEP); }
+  function resumeSequence() { if (seqIndex >= 0 && !seqTimer && !scrolling && !menuOpen) seqTimer = setTimeout(seqTick, STEP); }
   function pauseSequence() { clearTimeout(seqTimer); seqTimer = null; }
+
+  /* ── scrolling ───────────────────────────────────────────────────────── */
+  var scrolling = false, scrollDir = null, anchorY = 0, scrollRaf = 0, scrollEnd = null, mouseX = -1, mouseY = -1;
+
+  /* what the face would be with no scroll and no menu */
+  function baseFace() {
+    if (!FINE) return 'main';
+    if (outside) return 'closed';
+    if (mouseX < 0) return 'main';
+    var zone = zoneOf(document.elementFromPoint(mouseX, mouseY));
+    lastZone = zone; pendingZone = null;
+    return zone;
+  }
+
+  function scrollStopped() {
+    scrollEnd = null;
+    scrolling = false; scrollDir = null; anchorY = window.scrollY;
+    if (menuOpen) return;
+    if (heroVisible && !document.hidden) show(baseFace());
+    if (FINE) armIdle(); else resumeSequence();
+  }
+
+  function onScrollFrame() {
+    scrollRaf = 0;
+    var y = window.scrollY, dir = scrollDir;
+    /* a direction counts only after 8 px in a row the same way, so small shakes change nothing */
+    if (dir === 'down') { if (y > anchorY) anchorY = y; else if (anchorY - y >= SCROLL_MIN) { dir = 'up'; anchorY = y; } }
+    else if (dir === 'up') { if (y < anchorY) anchorY = y; else if (y - anchorY >= SCROLL_MIN) { dir = 'down'; anchorY = y; } }
+    else if (Math.abs(y - anchorY) >= SCROLL_MIN) { dir = y > anchorY ? 'down' : 'up'; anchorY = y; }
+    else return;                                   /* below the threshold: not scrolling yet */
+
+    clearTimeout(scrollEnd);
+    scrollEnd = setTimeout(scrollStopped, SCROLL_END);
+    if (!scrolling) {
+      scrolling = true;
+      if (FINE) { clearTimers(); } else pauseSequence();
+    }
+    if (dir !== scrollDir) {
+      scrollDir = dir;
+      if (!menuOpen && heroVisible && !document.hidden) show(dir === 'down' ? 'down' : 'main');
+    }
+  }
+  function onScroll() {
+    if (scrolling) { clearTimeout(scrollEnd); scrollEnd = setTimeout(scrollStopped, SCROLL_END); }
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame);
+  }
+
+  /* ── mobile menu ─────────────────────────────────────────────────────── */
+  var menuOpen = false;
+  function onMenu(open) {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    if (open) {
+      if (FINE) clearTimers();
+      else { pauseSequence(); seqIndex = -1; }    /* the smile wins: the running sequence is dropped */
+      show('smile');
+    } else {
+      show('main');
+      lastZone = 'main';
+      if (FINE && !scrolling) armIdle();
+    }
+  }
+  function watchMenu() {
+    /* reads the menu's own state (aria-expanded on its button) instead of adding a second control */
+    var check = function () {
+      var t = document.querySelector('[data-r="nav-toggle"]');
+      if (t) onMenu(t.getAttribute('aria-expanded') === 'true');
+    };
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var n = list[i].target;
+        if (list[i].type === 'childList' || (n.getAttribute && n.getAttribute('data-r') === 'nav-toggle')) { check(); return; }
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ['aria-expanded'], subtree: true, childList: true });
+    check();
+  }
 
   /* ── visibility ──────────────────────────────────────────────────────── */
   function onHeroVisibility(visible) {
     heroVisible = visible;
+    if (scrolling || menuOpen) { if (!visible && FINE) clearTimers(); return; }
     if (FINE) {
       if (!visible) { clearTimers(); show('main'); lastZone = 'main'; }
       else if (outside) show('closed');
@@ -151,6 +235,10 @@
       if (document.hidden) { if (FINE) clearTimers(); else pauseSequence(); }
       else if (FINE) armIdle(); else resumeSequence();
     });
+
+    anchorY = window.scrollY;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    watchMenu();
 
     var go = function () {
       preload();

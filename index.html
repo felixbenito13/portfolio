@@ -41,7 +41,7 @@
 <script src="./support.js" defer></script>
 <script src="motion.js?v=6" defer></script>
 <script src="a11y.js?v=3" defer></script>
-<script src="portrait.js?v=4" defer></script>
+<script src="portrait.js?v=5" defer></script>
 <script src="latest-note.js?v=2" defer></script>
   <script src="/tab-title.js?v=1" defer></script>
   <style>
@@ -443,6 +443,10 @@
           <source srcset="assets/felix-benito-portrait-logo.webp" type="image/webp" />
           <img src="assets/felix-benito-portrait-logo.jpg" alt="" width="848" height="1060" loading="lazy" decoding="async" />
         </picture>
+        <picture class="pf" data-face="down" aria-hidden="true">
+          <source srcset="assets/felix-benito-portrait-down.webp" type="image/webp" />
+          <img src="assets/felix-benito-portrait-down.jpg" alt="" width="848" height="1060" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <div style="display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; gap: 36px">
         <div>
@@ -624,7 +628,7 @@
       <p style="font-size: 17px; line-height: 1.65; color: rgba(242,240,236,0.72); max-width: 62ch; text-wrap: pretty">It started with a <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">degree in advertising</em>, where audience, narrative and brand are the entire craft. A <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">postgraduate degree in design</em> turned that craft into systems and products. An <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">MBA in strategic communication</em> added the business lens, positioning, framing, the discipline of saying no. Right now I am working toward my <em style="font-style: normal; color: #F2F0EC; font-weight: 500; box-shadow: inset 0 -2px 0 #8B1A1F; padding: 0 1px">NN/g UX Certification</em>, and I keep studying English, Spanish and Portuguese so the work lands wherever the team happens to be.</p>
       <div data-r="three" data-edu style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 14px">
         <figure style="margin: 0; display: flex; flex-direction: column; gap: 18px">
-          <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1A1A1A; border-radius: 2px"><img src="assets/felix-benito-nng-ux-leader-course.jpg" alt="Felix Benito attending the NN/g UX Leader course on a video call, viewing the Essential Skills for Any UX Practitioner session" width="1200" height="674" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 42% center" /></div>
+          <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #1A1A1A; border-radius: 2px"><img src="assets/felix-benito-nng-ux-leader-course.jpg" alt="Felix Benito attending the NN/g UX Leader course on a video call, viewing the Essential Skills for Any UX Practitioner session" width="1200" height="674" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 18% center" /></div>
           <figcaption style="display: flex; flex-direction: column; gap: 8px">
             <span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #E5484D; font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E5484D; display: inline-block"></span>NNg UX Leader</span>
             <p style="font-size: 15px; line-height: 1.55; color: rgba(242,240,236,0.72); max-width: 38ch">Live session from the course, part of the certification I'm completing now.</p>
@@ -857,6 +861,13 @@ class Component extends DCLogic {
   closeMenu = () => this.setState({ menuOpen: false });
 
   componentDidMount() {
+    /* Esc closes the mobile menu and gives focus back to its button */
+    this._onMenuKey = (e) => {
+      if (e.key !== 'Escape' || !this.state.menuOpen) return;
+      this.closeMenu();
+      const t = document.querySelector('[data-r="nav-toggle"]'); if (t) t.focus();
+    };
+    document.addEventListener('keydown', this._onMenuKey);
     this._io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         const v = e.target;
@@ -912,6 +923,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    document.removeEventListener('keydown', this._onMenuKey);
     if (this._io) this._io.disconnect();
     window.removeEventListener('scroll', this._spy);
     document.removeEventListener('scroll', this._spy, true);
