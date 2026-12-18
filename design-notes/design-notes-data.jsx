@@ -66,7 +66,7 @@ const NOTES = {
     cover: 'assets/turn-off-the-ai-cover.jpg',
     coverAlt: 'Turn Off the AI to Get Better Results, a Design Notes AI post by Felix Benito',
     excerpt: 'AI tends to deliver results in one focused direction. Why I start every project on paper, with mind maps and my own ideas, before bringing AI in.',
-    metaDescription: 'Why a design and brand lead starts every project with paper, mind maps and his own ideas, and only then brings AI in to research, test and refine.',
+    metaDescription: 'Why a Design Lead starts every project with paper, mind maps and his own ideas, and only then brings AI in to research, test and refine.',
     related: ['where-creativity-comes-from', 'alignment-happens-before-the-file-opens'],
     body: [
       { type: 'p', text: 'It’s impressive how much AI has evolved in recent months. You barely see strange fingers in AI-generated images anymore. But AI tends to deliver results in one focused direction, and when we start looking for a solution to a problem, we want to explore different paths. That’s why I suggest not using AI, at least at the beginning of your process, so you can explore ideas that AI wouldn’t cover at first.' },
@@ -115,7 +115,7 @@ const NOTES = {
     cover: 'assets/breakdown-03-younger-self-cover.jpg',
     coverAlt: 'Breakdown #03, What I’d tell my younger self as a designer: Felix Benito at age 4 and at age 36, 18 years in design',
     excerpt: 'Six things I’d do earlier if I could start again: UX and UI, English and Spanish, smart courses, the classic books, business and negotiation, and code.',
-    metaDescription: 'A design & brand lead’s 6 lessons from 18 years in design: focus on UX early, learn languages, take focused courses, read the classics, learn business and code.',
+    metaDescription: 'A Design Lead’s 6 lessons from 18 years in design: focus on UX early, learn languages, take focused courses, read the classics, learn business and code.',
     related: ['moby-dick-ux', 'where-creativity-comes-from'],
     body: [
       { type: 'video', src: 'assets/breakdown-03-younger-self.mp4', poster: 'assets/breakdown-03-younger-self-poster.jpg', w: 1600, h: 852,
@@ -125,8 +125,8 @@ const NOTES = {
       { type: 'p', text: 'The third episode of Design Notes: Breakdown is a little different. In [Breakdown #01](/design-notes/breakdown-01-amazon-homepage.html) and [Breakdown #02](/design-notes/breakdown-02-globo-homepage.html) I took apart the homepages of Amazon and Globo. This time the platform under analysis is my own career.' },
       { type: 'p', text: 'I started very young, painting and drawing the things I wanted to make. Today, at 36, with 18 years of experience in design, I’m proud of the path. But if I had the chance to talk to my younger self, there are six things I would do differently, or simply earlier.' },
       { type: 'image', src: 'assets/breakdown-03-intro.jpg', w: 1200, h: 630,
-        alt: 'Two photos side by side: Felix at 4 years old, playing designer and illustrator, and Felix at 36, design and brand lead, with an arrow labeled 18 years in design',
-        caption: 'From playing designer at 4 to design and brand lead at 36.' },
+        alt: 'Two photos side by side: Felix at 4 years old, playing designer and illustrator, and Felix at 36, Design Lead, with an arrow labeled 18 years in design',
+        caption: 'From playing designer at 4 to Design Lead at 36.' },
 
       { type: 'h2', text: '1. Focus on UX, UI and Digital Earlier' },
       { type: 'p', text: 'I really love graphic design, and it gave me a strong base in typography, composition and brand. But the market moved to digital products, and I would have changed my focus to UX and UI design earlier in my career. User research, interaction design and product thinking are where most of the impact, and most of the opportunities, are today.' },
@@ -185,7 +185,7 @@ const NOTES = {
     cover: 'assets/breakdown-02-globo-homepage-cover.jpg',
     coverAlt: 'Breakdown #02, Users should be in control, a UX breakdown of the Globo homepage by Felix Benito',
     excerpt: 'Globo.com, one of Brazil’s best-known portals, broken down: menu, grid, color palette, highlights, big numbers, and the autoplay video that takes control away.',
-    metaDescription: 'A design & brand lead breaks down Globo’s homepage: navigation, grid, color coding, highlights and big numbers, and why autoplay video breaks user control.',
+    metaDescription: 'A Design Lead breaks down Globo’s homepage: navigation, grid, color coding, highlights and big numbers, and why autoplay video breaks user control.',
     related: ['breakdown-03-younger-self', 'breakdown-01-amazon-homepage'],
     body: [
       { type: 'video', src: 'assets/breakdown-02-globo-homepage.mp4', poster: 'assets/breakdown-02-globo-homepage-poster.jpg', w: 1600, h: 852,
@@ -259,7 +259,7 @@ const NOTES = {
     cover: 'assets/breakdown-01-amazon-homepage-card.jpg',
     coverAlt: 'Breakdown #01, When everything is a deal, nothing feels like a deal, a UX breakdown of the Amazon homepage by Felix Benito, with his webcam over the analyzed page',
     excerpt: 'A new series on the design decisions behind platforms everyone knows. First up: Amazon Brazil’s homepage, weeks before Black Friday.',
-    metaDescription: 'A design & brand lead breaks down Amazon Brazil’s homepage: highlights, grid, visual clutter and personalization, plus what he’d test differently.',
+    metaDescription: 'A Design Lead breaks down Amazon Brazil’s homepage: highlights, grid, visual clutter and personalization, plus what he’d test differently.',
     related: ['breakdown-02-globo-homepage', 'alignment-happens-before-the-file-opens'],
     body: [
       { type: 'video', src: 'assets/breakdown-01-amazon-homepage.mp4', poster: 'assets/breakdown-01-amazon-homepage-poster.jpg', w: 1600, h: 862,
@@ -319,7 +319,7 @@ const NOTES = {
     cover: 'assets/where-creativity-comes-from-cover.jpg',
     coverAlt: 'Where Creativity Comes From, a Design Notes creativity post by Felix Benito',
     excerpt: 'Ideas rarely show up on demand. Six habits, almost none of them in front of a screen, that keep my creative mind rested, curious and open.',
-    metaDescription: 'A design & brand lead’s 6 unconventional habits for daily creativity: travel, sketching, talking with strangers, campaign mapping, music and the classics.',
+    metaDescription: 'A Design Lead’s 6 unconventional habits for daily creativity: travel, sketching, talking with strangers, campaign mapping, music and the classics.',
     related: ['turn-off-the-ai', 'alignment-happens-before-the-file-opens'],
     body: [
       { type: 'p', text: 'After years of working in design and marketing, with the daily challenge of creating something new, I’ve learned that ideas rarely show up on demand. They show up when the mind is rested, curious, and open enough to catch them.' },

@@ -123,8 +123,8 @@ function Nav() {
   return (
     <nav className={open ? 'nav nav-open' : 'nav'}>
       <div className="shell nav-inner">
-        <a href="/" className="nav-brand">
-          <img src="../assets/felix-benito-logo.png?v=2" alt="Felix Benito, design and brand lead, home" className="nav-logo" width="931" height="232" />
+        <a href="/" className="nav-brand" aria-label="Felix Benito, home">
+          <img src="../assets/felix-benito-logo.png?v=3" alt="" className="nav-logo" width="931" height="232" />
         </a>
         <div className="nav-links">
           <a href="/#work" onClick={() => setOpen(false)}>Cases</a>
@@ -162,7 +162,7 @@ function Footer() {
             <ul>
               <li><a href="https://www.linkedin.com/in/felix-benito/" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
               <li><a href="/design-notes/">Design Notes ↗</a></li>
-              <li><a href="../assets/Felix_Benito_Design_Lead_CV.pdf?v=3" target="_blank" rel="noreferrer">CV (PDF) ↗</a></li>
+              <li><a href="../assets/Felix_Benito_Design_Lead_CV.pdf?v=4" target="_blank" rel="noreferrer">CV (PDF) ↗</a></li>
             </ul>
           </div>
           <div className="reveal" style={{ '--rd': '180ms' }}>
